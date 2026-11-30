@@ -1,26 +1,27 @@
 // import Image from "next/image";
-import { FloatingNav } from "../components/ui/FloatingNavbar";
-import { Hero } from "../components/Hero";
-import { Skills } from "../components/Skills";
-import { navItems } from "@/data/index"; // "@/data"
-import { Contact } from "../components/Contact";
-import { About } from "../components/About";
+import { FloatingNav } from '../components/ui/FloatingNavbar'
+import { Hero } from '../components/Hero'
+import { Skills } from '../components/Skills'
+import { navItems } from '@/data/index' // "@/data"
+import { Contact } from '../components/Contact'
+import { About } from '../components/About'
 // import { Cursor } from "../components/ui/Cursor";
 //?import { Grid } from "../components/Grid";
 // import Timeline from "@/components/Timeline";
 //?import TimelineRefacto from "@/components/TimelineRefacto";
-import Footer from "@/components/Footer";
+import Footer from '@/components/Footer'
 //import Projects from "@/components/Projects";
-import ProjectsRefactor from "@/components/ProjectsRefactor";
+import ProjectsRefactor from '@/components/ProjectsRefactor'
 // import IconCloudClient from "@/components/ui/Tools_ui/IconCloudClient";
 // import WebDevCommandments from "@/components/WebDevCommandments/web-dev-commandments"
 
 export default function Home() {
   return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto px-2 sm:px-10 min-w-screen min-h-dvh" > {/*px-5 min-h-screen */}
+    <main className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto px-2 sm:px-10 min-w-screen min-h-dvh">
+      {' '}
+      {/*px-5 min-h-screen */}
       {/*<Cursor />*/}
       <div className="max-width-7xl w-full">
-
         {/*<h1>Yan&apos;s Portfolio</h1>*/}
         <FloatingNav navItems={navItems} />
         <div id="hero" className="xl:pt-16 mt-16">
@@ -71,7 +72,6 @@ export default function Home() {
           <Footer />
         </div>
       </div>
-
     </main>
     /*
     <main className="flex min-h-screen flex-col items-center justify-between p-24">
@@ -182,5 +182,5 @@ export default function Home() {
       </div>
     </main>
     */
-  );
+  )
 }

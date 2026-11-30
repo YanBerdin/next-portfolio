@@ -34,12 +34,14 @@ const ProjectCard: FunctionComponent<{
           width="300"
         />
 */
-        {/* <img
+{
+  /* <img
         src={image_path}
         alt={name}
         className="cursor-pointer"
         onClick={() => setShowDetail(true)}
-      /> */}
+      /> */
+}
 
 /*
         <p className="my-2 text-center">{name}</p>
@@ -48,7 +50,9 @@ const ProjectCard: FunctionComponent<{
           <div className="absolute top-0 left-0 z-10 grid w-full h-auto p-2 text-black bg-gray-100 md:grid-cols-2 gap-x-12 dark:text-white dark:bg-dark-100">
             <div>
 */
-              {/* <img src={image_path} alt={name} /> */}
+{
+  /* <img src={image_path} alt={name} /> */
+}
 /*
               <Image
                 src={image_path}

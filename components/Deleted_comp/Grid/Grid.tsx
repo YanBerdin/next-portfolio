@@ -8,8 +8,10 @@ export const Grid = () => {
             <div className="h-12 md:h-20"></div>
             <section >
                 <BentoGrid className="w-full max-sm:p-4"> */
-                {/* lg:p-4 mb-30 */}
-                /*
+{
+  /* lg:p-4 mb-30 */
+}
+/*
                                     {gridItems.map((item, i) => (
                         <BentoGridItem
                             id={item.id}

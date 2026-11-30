@@ -1,8 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowLeft, ExternalLink, Github } from 'lucide-react'
 
-import RougeCardinalProductScreens from "@/components/RougeCardinalProductScreens";
+import RougeCardinalProductScreens from '@/components/RougeCardinalProductScreens'
 
 import {
   ROUGE_CARDINAL_REPO_URL,
@@ -14,9 +14,15 @@ import {
   productScreens,
   qualitySection,
   securitySection,
-} from "@/data/rougeCardinalCaseStudy";
+} from '@/data/rougeCardinalCaseStudy'
 
-function SectionHeading({ step, children }: { step: string; children: React.ReactNode }) {
+function SectionHeading({
+  step,
+  children,
+}: {
+  step: string
+  children: React.ReactNode
+}) {
   return (
     <h2 className="flex items-baseline gap-3 text-xl lg:text-3xl font-semibold tracking-tight text-slate-100">
       <span className="font-mono text-sm text-slate-400" aria-hidden="true">
@@ -24,7 +30,7 @@ function SectionHeading({ step, children }: { step: string; children: React.Reac
       </span>
       {children}
     </h2>
-  );
+  )
 }
 
 export default function RougeCardinalCaseStudy() {
@@ -46,7 +52,9 @@ export default function RougeCardinalCaseStudy() {
           <h1 className="mt-3 text-3xl lg:text-6xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
             {caseStudyIntro.title}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-300">{caseStudyIntro.summary}</p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-300">
+            {caseStudyIntro.summary}
+          </p>
 
           <ul className="mt-6 flex flex-wrap gap-2">
             {caseStudyIntro.stack.map((tech) => (
@@ -81,7 +89,10 @@ export default function RougeCardinalCaseStudy() {
           </div>
         </header>
 
-        <section aria-labelledby="contexte" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="contexte"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="01">
             <span id="contexte">{contextSection.title}</span>
           </SectionHeading>
@@ -95,22 +106,33 @@ export default function RougeCardinalCaseStudy() {
           </h3>
           <ul className="mt-3 space-y-2">
             {contextSection.constraints.map((constraint) => (
-              <li key={constraint} className="border-l border-slate-700 pl-4 leading-relaxed">
+              <li
+                key={constraint}
+                className="border-l border-slate-700 pl-4 leading-relaxed"
+              >
                 {constraint}
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="produit" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="produit"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="02">
             <span id="produit">{productScreens.title}</span>
           </SectionHeading>
-          <p className="mt-4 leading-relaxed text-slate-400">{productScreens.intro}</p>
+          <p className="mt-4 leading-relaxed text-slate-400">
+            {productScreens.intro}
+          </p>
           <RougeCardinalProductScreens />
         </section>
 
-        <section aria-labelledby="architecture" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="architecture"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="03">
             <span id="architecture">Architecture</span>
           </SectionHeading>
@@ -120,20 +142,27 @@ export default function RougeCardinalCaseStudy() {
           <div className="mt-8 space-y-12">
             {architectureDecisions.map((item) => (
               <article key={item.title}>
-                <h3 className="text-lg font-semibold text-slate-100">{item.title}</h3>
+                <h3 className="text-lg font-semibold text-slate-100">
+                  {item.title}
+                </h3>
                 <p className="mt-3 leading-relaxed">{item.decision}</p>
                 <h4 className="mt-5 text-sm font-semibold uppercase tracking-widest text-slate-400">
                   Pourquoi
                 </h4>
                 <ul className="mt-3 space-y-2">
                   {item.why.map((reason) => (
-                    <li key={reason} className="border-l border-slate-700 pl-4 leading-relaxed">
+                    <li
+                      key={reason}
+                      className="border-l border-slate-700 pl-4 leading-relaxed"
+                    >
                       {reason}
                     </li>
                   ))}
                 </ul>
                 <p className="mt-5 text-sm leading-relaxed text-slate-400">
-                  <span className="font-semibold text-slate-300">Contrepartie - </span>
+                  <span className="font-semibold text-slate-300">
+                    Contrepartie -{' '}
+                  </span>
                   {item.tradeoff}
                 </p>
               </article>
@@ -141,7 +170,10 @@ export default function RougeCardinalCaseStudy() {
           </div>
         </section>
 
-        <section aria-labelledby="resultats" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="resultats"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="04">
             <span id="resultats">Résultats mesurés</span>
           </SectionHeading>
@@ -156,29 +188,43 @@ export default function RougeCardinalCaseStudy() {
                     {result.value}
                   </span>
                 </dt>
-                <dd className="mt-2 leading-relaxed text-slate-400">{result.detail}</dd>
+                <dd className="mt-2 leading-relaxed text-slate-400">
+                  {result.detail}
+                </dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section aria-labelledby="securite" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="securite"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="05">
             <span id="securite">{securitySection.title}</span>
           </SectionHeading>
-          <p className="mt-4 leading-relaxed text-slate-400">{securitySection.intro}</p>
+          <p className="mt-4 leading-relaxed text-slate-400">
+            {securitySection.intro}
+          </p>
 
           <ol className="mt-8 space-y-3">
             {securitySection.layers.map((layer, index) => (
               <li key={layer.step} className="relative">
                 <div className="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
                   <p className="flex items-baseline gap-3">
-                    <span className="font-mono text-sm text-slate-400" aria-hidden="true">
+                    <span
+                      className="font-mono text-sm text-slate-400"
+                      aria-hidden="true"
+                    >
                       {layer.step}
                     </span>
-                    <span className="font-semibold text-slate-100">{layer.name}</span>
+                    <span className="font-semibold text-slate-100">
+                      {layer.name}
+                    </span>
                   </p>
-                  <p className="mt-1 pl-7 text-sm leading-relaxed text-slate-400">{layer.detail}</p>
+                  <p className="mt-1 pl-7 text-sm leading-relaxed text-slate-400">
+                    {layer.detail}
+                  </p>
                 </div>
                 {index < securitySection.layers.length - 1 && (
                   <span
@@ -193,7 +239,9 @@ export default function RougeCardinalCaseStudy() {
           <h3 className="mt-10 text-sm font-semibold uppercase tracking-widest text-slate-400">
             {securitySection.roleModel.title}
           </h3>
-          <p className="mt-3 leading-relaxed">{securitySection.roleModel.body}</p>
+          <p className="mt-3 leading-relaxed">
+            {securitySection.roleModel.body}
+          </p>
 
           <h3 className="mt-8 text-sm font-semibold uppercase tracking-widest text-slate-400">
             Principes appliqués
@@ -224,15 +272,22 @@ export default function RougeCardinalCaseStudy() {
           </ul>
         </section>
 
-        <section aria-labelledby="qualite" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="qualite"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="06">
             <span id="qualite">Qualité et exploitation</span>
           </SectionHeading>
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {qualitySection.map((item) => (
               <article key={item.title}>
-                <h3 className="text-base font-semibold text-slate-100">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-400">{item.body}</p>
+                <h3 className="text-base font-semibold text-slate-100">
+                  {item.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-slate-400">
+                  {item.body}
+                </p>
               </article>
             ))}
           </div>
@@ -255,16 +310,22 @@ export default function RougeCardinalCaseStudy() {
               />
             </Link>
             <figcaption className="mt-4">
-              <h3 className="text-base font-semibold text-slate-100">Pipeline CI validé</h3>
+              <h3 className="text-base font-semibold text-slate-100">
+                Pipeline CI validé
+              </h3>
               <p className="mt-2 leading-relaxed text-slate-400">
-                Huit contrôles réussis sur le même run : analyse CodeQL, preview Supabase,
-                déploiement Vercel, tests E2E, lint, typecheck et tests unitaires.
+                Huit contrôles réussis sur le même run : analyse CodeQL, preview
+                Supabase, déploiement Vercel, tests E2E, lint, typecheck et
+                tests unitaires.
               </p>
             </figcaption>
           </figure>
         </section>
 
-        <section aria-labelledby="liens" className="mt-16 border-t border-slate-800 pt-10">
+        <section
+          aria-labelledby="liens"
+          className="mt-16 border-t border-slate-800 pt-10"
+        >
           <SectionHeading step="07">
             <span id="liens">Liens</span>
           </SectionHeading>
@@ -304,5 +365,5 @@ export default function RougeCardinalCaseStudy() {
         </footer>
       </div>
     </main>
-  );
+  )
 }
