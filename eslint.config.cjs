@@ -1,83 +1,30 @@
-module.exports = [
-  {
-    ignores: ["node_modules/**", ".next/**"],
-  },
-  {
-    files: ["**/*.{js,jsx,ts,tsx}"],
-    // load plugin module so its rules are available in flat config
-    plugins: {
-      "react-hooks": require("eslint-plugin-react-hooks")
-    },
-    languageOptions: {
-      parser: require("@typescript-eslint/parser"),
-      parserOptions: {
-        ecmaVersion: 2020,
-        sourceType: "module",
-      },
-    },
-    rules: {
-      "react-hooks/exhaustive-deps": "error"
-    },
-  },
-]
-module.exports = [
-  {
-    ignores: ["node_modules/**", ".next/**"],
-  },
-  {
-    files: ["**/*.{ts,tsx,js,jsx}"],
-    languageOptions: {
-      parserOptions: {
-        ecmaVersion: 2020,
-        sourceType: "module",
-      },
-    },
-    rules: {
-      "prettier/prettier": [
-        "error",
-        {
-          singleQuote: true,
-          semi: false,
-        },
-      ],
-    },
-  },
-]
-const { FlatCompat } = require("@eslint/eslintrc")
-const compat = new FlatCompat({})
+const nextCoreWebVitals = require('eslint-config-next/core-web-vitals')
+const nextTypescript = require('eslint-config-next/typescript')
+const prettierRecommended = require('eslint-plugin-prettier/recommended')
 
 module.exports = [
-  // reuse legacy configs via FlatCompat
-  ...compat.extends(
-    "next/core-web-vitals",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:react/recommended",
-    "prettier"
-  ),
   {
-    files: ["**/*.{ts,tsx,js,jsx}"],
-    ignores: ["node_modules/**", ".next/**"],
-    languageOptions: {
-      parserOptions: {
-        ecmaVersion: 2020,
-        sourceType: "module"
-      }
-    },
+    // .github holds vendored agent tooling, not project source
+    ignores: ['node_modules/**', '.next/**', '.github/**'],
+  },
+  ...nextCoreWebVitals,
+  ...nextTypescript,
+  // Formatting options come from prettier.config.js
+  prettierRecommended,
+  {
+    files: ['**/*.{ts,tsx,js,jsx}'],
     rules: {
-      "prettier/prettier": [
-        "error",
-        {
-          singleQuote: true,
-          semi: false
-        }
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_' },
       ],
-      "react/react-in-jsx-scope": "off",
-      "@typescript-eslint/no-unused-vars": [
-        "error",
-        {
-          argsIgnorePattern: "^_"
-        }
-      ]
-    }
-  }
+    },
+  },
+  {
+    // Plain .js/.cjs files are CommonJS (no "type": "module" in package.json)
+    files: ['**/*.{js,cjs}'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
 ]
