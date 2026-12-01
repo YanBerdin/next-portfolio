@@ -1,26 +1,26 @@
-"use client";
+'use client'
 
-import { useEffect } from "react";
-import { motion, stagger, useAnimate } from "framer-motion";
-import { cn } from "@/lib/utils/cn";
+import { useEffect } from 'react'
+import { motion, stagger, useAnimate } from 'framer-motion'
+import { cn } from '@/lib/utils/cn'
 
 export const TextGenerateEffect = ({
   words,
   className,
-  as: Tag = "div",
+  as: Tag = 'div',
   //gradientClass,
 }: {
-  words: string;
-  className?: string;
-  as?: "div" | "h1" | "h2" | "p";
+  words: string
+  className?: string
+  as?: 'div' | 'h1' | 'h2' | 'p'
   //gradientClass?: string;
 }) => {
-  const [scope, animate] = useAnimate();
-  let wordsArray = words.split(" ");
+  const [scope, animate] = useAnimate()
+  const wordsArray = words.split(' ')
   useEffect(() => {
     // console.log(wordsArray);
     animate(
-      "span",
+      'span',
       {
         opacity: 1,
       },
@@ -28,9 +28,9 @@ export const TextGenerateEffect = ({
         duration: 2,
         delay: stagger(0.2),
       }
-    );
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope.current]);
+  }, [scope.current])
 
   const renderWords = () => {
     return (
@@ -43,21 +43,20 @@ export const TextGenerateEffect = ({
               // from-bg-violet-400 to-bg-violet-700 => Bug
               // className="dark:text-white text-white opacity-0"
 
-              //! Move the gradient style to the parent component < Hero />  
-              className={` ${idx > 0 ? "text-slate-300" : "text-white"} opacity-0`}
-            //className={`opacity-0 ${gradientClass}`}
-
+              //! Move the gradient style to the parent component < Hero />
+              className={` ${idx > 0 ? 'text-slate-300' : 'text-white'} opacity-0`}
+              //className={`opacity-0 ${gradientClass}`}
             >
-              {word}{" "}
+              {word}{' '}
             </motion.span>
-          );
+          )
         })}
       </motion.span>
-    );
-  };
+    )
+  }
 
   return (
-    <div className={cn("font-bold", className)}>
+    <div className={cn('font-bold', className)}>
       {/* mt-4 to my-4 */}
       <div className="w-full">
         {/* remove  text-2xl from the original */}
@@ -66,5 +65,5 @@ export const TextGenerateEffect = ({
         </Tag>
       </div>
     </div>
-  );
-};
+  )
+}

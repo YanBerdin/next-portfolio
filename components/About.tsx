@@ -1,50 +1,53 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import Portrait from "../public/about-assets/portrait.jpeg";
-import { motion } from "framer-motion";
+import Image from 'next/image'
+import Portrait from '../public/about-assets/portrait.jpeg'
+import { motion } from 'framer-motion'
 
 const TIMELINE_ITEMS = [
   {
-    period: "Présent",
-    title: "Développeur Fullstack",
-    company: "Compagnie Rouge Cardinal",
-    description: "Next.js · TypeScript · Supabase · DDD · BackOffice complet (CMS)",
+    period: 'Présent',
+    title: 'Développeur Fullstack',
+    company: 'Compagnie Rouge Cardinal',
+    description:
+      'Next.js · TypeScript · Supabase · DDD · BackOffice complet (CMS)',
   },
   {
-    period: "2023",
-    title: "Diplôme Dev Web",
+    period: '2023',
+    title: 'Diplôme Dev Web',
     company: "O'clock",
-    description: "JS · React.js · PHP · Laravel · MySQL · WCAG 2.2 / RGAA",
+    description: 'JS · React.js · PHP · Laravel · MySQL · WCAG 2.2 / RGAA',
   },
   {
-    period: "2010 – 2018",
-    title: "Gérant e-commerce",
-    company: "eBay / Amazon",
-    description: "15 000 commandes/an · Gold Power Seller · Stocks & logistique",
+    period: '2010 – 2018',
+    title: 'Gérant e-commerce',
+    company: 'eBay / Amazon',
+    description:
+      '15 000 commandes/an · Gold Power Seller · Stocks & logistique',
   },
   {
-    period: "2003 – 2010",
-    title: "Responsable de magasin",
+    period: '2003 – 2010',
+    title: 'Responsable de magasin',
     company: "Original Levi's Store",
-    description: "Équipe de 8 personnes · +15 % CA/an",
+    description: 'Équipe de 8 personnes · +15 % CA/an',
   },
-] as const;
+] as const
 
-const PASSIONS = [
-  { icon: "💿", label: "DJing", description: "Créativité musicale" },
-  { icon: "🏍️", label: "Moto", description: "Liberté sur deux roues" },
-  { icon: "🎮", label: "Gaming", description: "Stratégie & mondes virtuels" },
-] as const;
+// Parked with the commented-out "Passions" block below
+// const PASSIONS = [
+//   { icon: '💿', label: 'DJing', description: 'Créativité musicale' },
+//   { icon: '🏍️', label: 'Moto', description: 'Liberté sur deux roues' },
+//   { icon: '🎮', label: 'Gaming', description: 'Stratégie & mondes virtuels' },
+// ] as const
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" },
+    transition: { delay: i * 0.1, duration: 0.5, ease: 'easeOut' },
   }),
-};
+}
 
 export const About = () => {
   return (
@@ -62,7 +65,6 @@ export const About = () => {
 
         {/* 3-column grid */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 items-start">
-
           {/* Col 1 — Photo */}
           <motion.div
             className="flex justify-center lg:justify-start"
@@ -94,18 +96,29 @@ export const About = () => {
               </h3>
               <div className="space-y-4 text-slate-300 text-base lg:text-lg leading-relaxed">
                 <p>
-                  La plupart des développeurs découvrent les vrais enjeux d'un site e-commerce quand ils lisent le brief.
+                  La plupart des développeurs découvrent les vrais enjeux
+                  d&apos;un site e-commerce quand ils lisent le brief.
                 </p>
                 <p>
-                  J’y ai passé huit ans : gestion e-commerce (jusqu’à 15 000 commandes/an), optimisation de la conversion et des opérations.
+                  J’y ai passé huit ans : gestion e-commerce (jusqu’à 15 000
+                  commandes/an), optimisation de la conversion et des
+                  opérations.
                 </p>
                 <p>
-                  Cette expérience terrain m’a conduit au développement web. Aujourd’hui, je conçois des applications fullstack de bout en bout (backend, front, data) avec une lecture directe des enjeux business : conversion, performance, fiabilité et architecture durable.
+                  Cette expérience terrain m’a conduit au développement web.
+                  Aujourd’hui, je conçois des applications fullstack de bout en
+                  bout (backend, front, data) avec une lecture directe des
+                  enjeux business : conversion, performance, fiabilité et
+                  architecture durable.
                 </p>
-                <p>Je cherche à rejoindre une équipe (agence, startup ou PME) où les choix techniques servent réellement le produit et où la qualité d’exécution est aussi importante que la vitesse.
+                <p>
+                  Je cherche à rejoindre une équipe (agence, startup ou PME) où
+                  les choix techniques servent réellement le produit et où la
+                  qualité d’exécution est aussi importante que la vitesse.
                 </p>
                 <p className="text-slate-400 text-xs sm:text-sm lg:text-base">
-                  🔧 Présentiel, hybride ou remote &nbsp;·&nbsp; 📍 Basé près de Dijon
+                  🔧 Présentiel, hybride ou remote &nbsp;·&nbsp; 📍 Basé près de
+                  Dijon
                 </p>
               </div>
             </motion.div>
@@ -213,9 +226,8 @@ export const About = () => {
         </motion.blockquote>
         */}
           </motion.div>
-
         </div>
-      </div >
-    </section >
-  );
-};
+      </div>
+    </section>
+  )
+}

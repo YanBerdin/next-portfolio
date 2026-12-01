@@ -1,22 +1,24 @@
-"use client"
+'use client'
 
-import { useState } from 'react';
-import Image, { StaticImageData } from 'next/image';
+import { useState } from 'react'
+import Image, { type ImageProps, type StaticImageData } from 'next/image'
 
-function cn(...classes: string[]) {
-  return classes.filter(Boolean).join(' ');
+function cn(...classes: (string | undefined)[]): string {
+  return classes.filter(Boolean).join(' ')
 }
 
-interface BlurImageProps {
+interface BlurImageProps extends Omit<
+  ImageProps,
+  'src' | 'alt' | 'width' | 'height'
+> {
   src: string | StaticImageData
-  alt?: string;
-  width: number;
-  height: number;
-  [key: string]: any;
+  alt?: string
+  width: number
+  height: number
 }
 
 function BlurImage({ src, alt = '', width, height, ...props }: BlurImageProps) {
-  const [isLoading, setLoading] = useState(true);
+  const [isLoading, setLoading] = useState(true)
 
   return (
     <Image
@@ -36,7 +38,7 @@ function BlurImage({ src, alt = '', width, height, ...props }: BlurImageProps) {
       )}
       onLoad={() => setLoading(false)}
     />
-  );
+  )
 }
 
-export default BlurImage;
+export default BlurImage

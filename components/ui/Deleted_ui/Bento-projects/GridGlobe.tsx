@@ -403,13 +403,18 @@ export const GridGlobe = () => {
 
 */
 
-      {/* remove h-full md:h-[40rem]*/}
+{
+  /* remove h-full md:h-[40rem]*/
+}
 /*
       <div className="max-w-7xl mx-auto w-full relative overflow-hidden h-96 px-4">
 */
-        
-        {/* remove these text divs */}
-        {/* <motion.div
+
+{
+  /* remove these text divs */
+}
+{
+  /* <motion.div
           initial={{
             opacity: 0,
             y: 20,
@@ -430,14 +435,19 @@ export const GridGlobe = () => {
             This globe is interactive and customizable. Have fun with it, and
             don&apos;t forget to share it.
           </p>
-        </motion.div> */}
+        </motion.div> */
+}
 
-{/*
+{
+  /*
         <div className="absolute w-full  inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent dark:to-black to-white z-40 -bottom-20" />
 
-*/}
-        
-        {/* remove -bottom-20 */}
+*/
+}
+
+{
+  /* remove -bottom-20 */
+}
 
 /*
         <div className="absolute w-full h-72 md:h-full z-10">

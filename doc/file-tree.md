@@ -158,7 +158,7 @@ Root path: `/home/yandev/projets/next-portfolio`
 │   ├── 🖼️ twit.svg
 │   └── 🖼️ vercel.svg
 ├── 📄 .env.local 🚫 (auto-hidden)
-├── 📄 .eslintrc.json
+├── 📄 eslint.config.cjs
 ├── 🚫 .gitignore
 ├── 📄 .hintrc
 ├── 📝 Project_Architecture_Blueprint.md

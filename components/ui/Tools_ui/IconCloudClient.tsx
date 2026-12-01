@@ -1,15 +1,18 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { IconCloudComp } from "./IconCloudComp";
+'use client'
+import React, { useSyncExternalStore } from 'react'
+import { IconCloudComp } from './IconCloudComp'
+
+const subscribeToNothing = (): (() => void) => () => {}
 
 export default function IconCloudClient() {
-  const [mounted, setMounted] = useState(false);
+  // false during SSR and hydration, true once rendered on the client
+  const isClientRendered = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false
+  )
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  if (!isClientRendered) return null
 
-  if (!mounted) return null;
-
-  return <IconCloudComp />;
+  return <IconCloudComp />
 }

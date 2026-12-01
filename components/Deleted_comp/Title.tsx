@@ -1,5 +1,8 @@
-{/* Speed Test with TextGenerateEffect */}
-{/*
+{
+  /* Speed Test with TextGenerateEffect */
+}
+{
+  /*
 "use client";
 
 import { motion } from "framer-motion";
@@ -62,9 +65,11 @@ export default function Title() {
                 We ditched the dairy we cut the sugar infused <br /> mood-boosting
                 adaptogens
             </motion.p>
-            */}
+            */
+}
 
-            {/*
+{
+  /*
             <motion.button
                 animate={{
                     scale: 1,
@@ -85,10 +90,13 @@ export default function Title() {
             >
                 Shop Flavors
             </motion.button>
-            */}
-            
-            {/*
+            */
+}
+
+{
+  /*
         </aside>
     );
 }
-*/}
+*/
+}

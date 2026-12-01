@@ -1,12 +1,12 @@
-"use client";
+'use client'
 
-import { socialMedia } from "@/data/index";
-import Link from "next/link";
+import { socialMedia } from '@/data/index'
+import Link from 'next/link'
 // import Image from "next/image";
-import BlurImage from "./ui/BlurImage";
+import BlurImage from './ui/BlurImage'
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="relative w-full border-t border-slate-800 py-10">
@@ -39,7 +39,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

@@ -1,58 +1,68 @@
-"use client";
+'use client'
 
-import { useEffect } from "react";
+import { useEffect } from 'react'
 
 // Lazy-init Clarity only when consent is given.
 // Export a hook for automatic init when consent exists, and an explicit
 // `enableClarity` function that callers (e.g. a consent banner) can use.
 
-export async function enableClarity() {
-  try {
-    // Prefer injecting the official Clarity loader snippet directly. This
-    // avoids depending on the npm package shape and guarantees the same
-    // runtime behaviour as the upstream script.
-    if (typeof window !== "undefined" && !(window as any).clarity) {
-      (function(c: any, l: any, a: any, r: any, i: any) {
-        c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
-        const t = l.createElement(r);
-        t.async = 1;
-        t.src = `https://www.clarity.ms/tag/${i}`;
-        const y = l.getElementsByTagName(r)[0];
-        if (y && y.parentNode) y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "slgv50xvaf");
-      try { localStorage.setItem("analytics_consent", "granted"); } catch (_) {}
-    }
-  } catch (e) {
-    // Dynamic import failed; swallow error to avoid breaking the app
-    // (optional: report to client-side logging)
-    // console.error('Failed to load Clarity', e);
+const CLARITY_PROJECT_ID = 'slgv50xvaf'
+const ANALYTICS_CONSENT_KEY = 'analytics_consent'
+const ANALYTICS_CONSENT_GRANTED = 'granted'
+
+interface ClarityQueue {
+  (...commandArguments: unknown[]): void
+  q?: unknown[][]
+}
+
+declare global {
+  interface Window {
+    clarity?: ClarityQueue
+    __enableClarity?: () => Promise<void>
   }
 }
 
-export function useClarity() {
+// Mirrors the official Clarity loader snippet instead of depending on the
+// npm package shape, which guarantees the same runtime behaviour as upstream.
+function injectClarityLoader(): void {
+  if (typeof window === 'undefined' || window.clarity) return
+
+  const clarityQueue: ClarityQueue = (...commandArguments) => {
+    ;(clarityQueue.q = clarityQueue.q || []).push(commandArguments)
+  }
+  window.clarity = clarityQueue
+
+  const loaderScript = document.createElement('script')
+  loaderScript.async = true
+  loaderScript.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`
+  const firstScript = document.getElementsByTagName('script')[0]
+  if (firstScript && firstScript.parentNode) {
+    firstScript.parentNode.insertBefore(loaderScript, firstScript)
+  }
+}
+
+export async function enableClarity(): Promise<void> {
+  try {
+    if (typeof window !== 'undefined' && !window.clarity) {
+      injectClarityLoader()
+      try {
+        localStorage.setItem(ANALYTICS_CONSENT_KEY, ANALYTICS_CONSENT_GRANTED)
+      } catch {}
+    }
+  } catch {
+    // Loader injection failed; swallow error to avoid breaking the app
+  }
+}
+
+export function useClarity(): void {
   useEffect(() => {
     try {
-      const consent = localStorage.getItem("analytics_consent");
-      if (consent === "granted") {
-        // Inject the official snippet so Clarity loads consistently.
-        // eslint-disable-next-line @typescript-eslint/no-floating-promises
-        (async () => {
-          try {
-            if (typeof window !== "undefined" && !(window as any).clarity) {
-              (function(c: any, l: any, a: any, r: any, i: any) {
-                c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
-                const t = l.createElement(r);
-                t.async = 1;
-                t.src = `https://www.clarity.ms/tag/${i}`;
-                const y = l.getElementsByTagName(r)[0];
-                if (y && y.parentNode) y.parentNode.insertBefore(t, y);
-              })(window, document, "clarity", "script", "slgv50xvaf");
-            }
-          } catch (_) {}
-        })();
+      const consent = localStorage.getItem(ANALYTICS_CONSENT_KEY)
+      if (consent === ANALYTICS_CONSENT_GRANTED) {
+        injectClarityLoader()
       }
-    } catch (_) {
+    } catch {
       // localStorage not available or other error; do nothing
     }
-  }, []);
+  }, [])
 }

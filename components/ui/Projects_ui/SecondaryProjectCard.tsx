@@ -1,23 +1,26 @@
-import { ArrowUpRight } from "lucide-react";
-import BlurImage from "@/components/ui/BlurImage";
-import type { ShowcaseProject } from "@/data/projectsShowcase";
+import { ArrowUpRight } from 'lucide-react'
+import BlurImage from '@/components/ui/BlurImage'
+import type { ShowcaseProject } from '@/data/projectsShowcase'
 
 interface SecondaryProjectCardProps {
-  project: ShowcaseProject;
-  layout?: "card" | "wide";
+  project: ShowcaseProject
+  layout?: 'card' | 'wide'
 }
 
-export function SecondaryProjectCard({ project, layout = "card" }: SecondaryProjectCardProps) {
-  const headingId = `projet-${project.id}`;
-  const isWide = layout === "wide";
+export function SecondaryProjectCard({
+  project,
+  layout = 'card',
+}: SecondaryProjectCardProps) {
+  const headingId = `projet-${project.id}`
+  const isWide = layout === 'wide'
 
   return (
     <article
       aria-labelledby={headingId}
-      className={`flex flex-col overflow-hidden rounded-lg border border-slate-800 bg-slate-900/40 ${isWide ? "md:col-span-2 md:grid md:grid-cols-2" : ""}`}
+      className={`flex flex-col overflow-hidden rounded-lg border border-slate-800 bg-slate-900/40 ${isWide ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}
     >
       <div
-        className={`border-slate-800 bg-slate-950 ${isWide ? "border-b md:border-b-0 md:border-r" : "border-b"}`}
+        className={`border-slate-800 bg-slate-950 ${isWide ? 'border-b md:border-b-0 md:border-r' : 'border-b'}`}
       >
         <BlurImage
           src={project.img}
@@ -25,19 +28,27 @@ export function SecondaryProjectCard({ project, layout = "card" }: SecondaryProj
           width={720}
           height={480}
           loading="lazy"
-          className={`h-48 w-full object-cover object-top ${isWide ? "md:h-full md:min-h-72" : ""}`}
+          className={`h-48 w-full object-cover object-top ${isWide ? 'md:h-full md:min-h-72' : ''}`}
         />
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 id={headingId} className="text-lg lg:text-2xl font-semibold text-white-100">
+        <h3
+          id={headingId}
+          className="text-lg lg:text-2xl font-semibold text-white-100"
+        >
           {project.title}
         </h3>
-        <p className="mt-2 text-sm lg:text-base leading-relaxed text-slate-300">{project.summary}</p>
+        <p className="mt-2 text-sm lg:text-base leading-relaxed text-slate-300">
+          {project.summary}
+        </p>
 
         <ul className="mt-4 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
-            <li key={tech} className="rounded border border-slate-700 px-2 py-0.5 text-xs text-slate-400">
+            <li
+              key={tech}
+              className="rounded border border-slate-700 px-2 py-0.5 text-xs text-slate-400"
+            >
               {tech}
             </li>
           ))}
@@ -60,5 +71,5 @@ export function SecondaryProjectCard({ project, layout = "card" }: SecondaryProj
         </div>
       </div>
     </article>
-  );
+  )
 }

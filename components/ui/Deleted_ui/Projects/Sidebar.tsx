@@ -30,7 +30,9 @@ const Sidebar = () => {
         Web Developer
       </p>
 */
-      {/* Resume */}
+{
+  /* Resume */
+}
 /*
       <a
         href="/assets/Sumit Dey Resume.pdf"
@@ -41,7 +43,9 @@ const Sidebar = () => {
         <span>Download Resume</span>
       </a>
 */
-      {/* Socials */}
+{
+  /* Socials */
+}
 /*
       <div className="flex justify-around w-9/12 mx-auto my-5 text-green md:w-full ">
         <a href="https://www.youtube.com/channel/UClW8d1f5m0QAE_Ig024EP6A" title="YouTube">
@@ -55,7 +59,9 @@ const Sidebar = () => {
         </a>
       </div>
 */
-      {/* Contacts */}
+{
+  /* Contacts */
+}
 /*
       <div
         className="py-4 my-5 bg-gray-200 dark:bg-dark-200 dark:bg-black-500 custom-margin"
@@ -67,7 +73,9 @@ const Sidebar = () => {
         <p className="my-2"> 8514961665 / 8640960375 </p>
       </div>
 */
-      {/* Email Button */}
+{
+  /* Email Button */
+}
 /*
       <button
         className="w-8/12 px-5 py-2 text-white bg-black rounded-full cursor-pointer bg-gradient-to-r from-green to-blue-500 hover:scale-105 focus:outline-none"
@@ -80,7 +88,9 @@ const Sidebar = () => {
         className="w-8/12 px-5 py-2 my-4 text-white bg-black rounded-full cursor-pointer bg-gradient-to-r from-green to-blue-500 focus:outline-none hover:scale-105 "
       >
 */
-        {/*//TODO remove bg black */}
+{
+  /*//TODO remove bg black */
+}
 /*
         Toggle Theme
       </button>

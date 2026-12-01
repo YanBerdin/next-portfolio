@@ -14,16 +14,22 @@ export function OrbitingCirclesLg() {
   return (
     <div className="relative flex h-[450px] w-full max-w-[450px] items-center justify-center overflow-hidden rounded-lg border-none md:shadow-xl">
     */
-      {/*bg-background  h-[500px] max-w-[500px] border*/}
-      /*
+{
+  /*bg-background  h-[500px] max-w-[500px] border*/
+}
+/*
       <span className="pointer-events-none whitespace-pre-wrap bg-gradient-to-b from-black to-gray-300/80 bg-clip-text text-center text-8xl font-semibold leading-none text-transparent dark:from-white dark:to-slate-900/10">
       */
-        {/*Hello*/}
+{
+  /*Hello*/
+}
 
-      /*</span>*/
+/*</span>*/
 
-      {/* Inner Circles */}
-      /*
+{
+  /* Inner Circles */
+}
+/*
       <OrbitingCircles
         className="h-[40px] w-[40px] border-none bg-transparent" // Icon-size
         duration={20}
@@ -42,8 +48,10 @@ export function OrbitingCirclesLg() {
       </OrbitingCircles>
 */
 
-      {/* Outer Circles (reverse) */}
-      /*
+{
+  /* Outer Circles (reverse) */
+}
+/*
       <OrbitingCircles
         className="h-[40px] w-[40px] border-none bg-transparent" // Icon-size
         reverse

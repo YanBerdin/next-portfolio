@@ -106,7 +106,9 @@ export const BentoGridItem = ({
         >
 */
 
-            {/* add img divs */}
+{
+  /* add img divs */
+}
 
 /*
             <div className={`${id === 6 && "flex justify-center"} h-full`}>
@@ -144,7 +146,9 @@ export const BentoGridItem = ({
                     <BackgroundGradientAnimation aria-hidden="true">
                         <div className="absolute z-50 inset-0 flex items-center justify-center text-white font-bold px-2 pointer-events-none text-center"></div> 
 */
-                        {/*  text-xl md:text-xl lg:text-2xl lg:text-7xl */}
+{
+  /*  text-xl md:text-xl lg:text-2xl lg:text-7xl */
+}
 /*
                     </BackgroundGradientAnimation>
                 )}
@@ -156,14 +160,20 @@ export const BentoGridItem = ({
                     )} //  min-h-30 lg:p-10  [text-md md:text-lg lg:text-2xl] => moved to index.ts
                 >
 */
-                    {/* change the order of the title and des, font-extralight, remove text-xs text-neutral-600 dark:text-neutral-300 , change the text-color */}
+{
+  /* change the order of the title and des, font-extralight, remove text-xs text-neutral-600 dark:text-neutral-300 , change the text-color */
+}
 /*
                     <div className="font-sans font-light w-full text-[#C1C2D3] z-10 text-xs md:text-sm lg:text-base">
                         {description}
                     </div>
 */
-                    {/* add text-3xl max-w-96 , remove text-neutral-600 dark:text-neutral-300*/}
-                    {/* remove mb-2 mt-2 md:text-xs md:max-w-32 */}
+{
+  /* add text-3xl max-w-96 , remove text-neutral-600 dark:text-neutral-300*/
+}
+{
+  /* remove mb-2 mt-2 md:text-xs md:max-w-32 */
+}
 /*
                     <div
                         className={`font-sans max-w-96 font-bold z-10 mt-1`} // text-md lg:text-xl
@@ -172,17 +182,25 @@ export const BentoGridItem = ({
 
                     </div>
 */
-                    {/* for the github 3d globe */}
-                    {/* {id === 2 && <GridGlobe aria-hidden="true" />} */}
+{
+  /* for the github 3d globe */
+}
+{
+  /* {id === 2 && <GridGlobe aria-hidden="true" />} */
+}
 /*
                     {id === 2}
 */
-                    {/* Tech stack list div */}
+{
+  /* Tech stack list div */
+}
 /*
                     {id === 3 && (
                         <div className="flex gap-1 lg:gap-3 w-fit absolute right-3 lg:mr-2" aria-haspopup="true">
 */
-                            {/* tech stack lists */}
+{
+  /* tech stack lists */
+}
 /*
                             <div className="flex flex-col gap-1 md:gap-2">
                                 {leftList.map((item, i) => (
@@ -192,7 +210,9 @@ export const BentoGridItem = ({
                     lg:opacity-100 rounded-xs text-center bg-[#10132E]" // lg:py-2 lg:px-3 
                                     > 
 */
-                                    {/* rounded-lg */}
+{
+  /* rounded-lg */
+}
 /*
                                         {item}
                                     </span>
@@ -220,8 +240,10 @@ export const BentoGridItem = ({
                                         className="py-1 px-1 text-sm opacity-50 
                     lg:opacity-100 rounded-xs text-center bg-[#10132E]" // lg:py-2 lg:px-3 
                                     > 
-*/ 
-                                    {/* rounded-lg */}
+*/
+{
+  /* rounded-lg */
+}
 /*
                                         {item}
                                     </span>
@@ -238,32 +260,52 @@ export const BentoGridItem = ({
                     )}
 */
 
-                    {/* for the email copy */}
+{
+  /* for the email copy */
+}
 /*
                     {id === 6 && (
                         <div className="">
 */
-                            {/* button border magic from tailwind css buttons  */}
-                            {/* add rounded-md h-8 md:h-8, remove rounded-full */}
-                            {/* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */}
-                            {/* add handleCopy() for the copy the text */}
-                            {/*
+{
+  /* button border magic from tailwind css buttons  */
+}
+{
+  /* add rounded-md h-8 md:h-8, remove rounded-full */
+}
+{
+  /* remove focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 */
+}
+{
+  /* add handleCopy() for the copy the text */
+}
+{
+  /*
                             <div
                                 className={`absolute bottom-3 right-0 ${copied ? "block" : "block"
                                     }`}
                             >
-                                */}
-                            {/* <img src="/confetti.gif" alt="confetti" /> */}
-                            {/* <Lottie options={defaultOptions} height={200} width={400} /> */}
-                            {/*</div>*/}
+                                */
+}
+{
+  /* <img src="/confetti.gif" alt="confetti" /> */
+}
+{
+  /* <Lottie options={defaultOptions} height={200} width={400} /> */
+}
+{
+  /*</div>*/
+}
 
-                            {/*   <MagicButton
+{
+  /*   <MagicButton
                                 title={copied ? "Email is Copied!" : "Copy my email address"}
                                 icon={<IoCopyOutline />}
                                 position="left"
                                 handleClick={handleCopy}
                                 otherClasses="!bg-[#161A31]"
-                            /> */}
+                            /> */
+}
 /*                           
                             <MagicButton
                                 title="Visitez mon Github"

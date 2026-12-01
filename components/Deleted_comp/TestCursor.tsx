@@ -10,7 +10,8 @@ export const Test = () => {
 */
 // export default Test
 //"use client";
-{/*
+{
+  /*
 import React from "react";
 import { useEffect, useRef } from 'react';
 //import 'tailwindcss/tailwind.css';
@@ -25,12 +26,11 @@ export const Cursor: React.FC = () => {
          document.addEventListener('mousemove', e => {
              if (cursor) {
                  /*cursor.setAttribute('style', `top: ${e.pageY - 10}px; left: ${e.pageX - 10}px;`);*/
-    //  cursor.setAttribute('style', `top: ${e.pageY}px; left: ${e.pageX}px;`);
-    // }
-    //  });
-    //  }, []);
-
-   /* useEffect(() => {
+  //  cursor.setAttribute('style', `top: ${e.pageY}px; left: ${e.pageX}px;`);
+  // }
+  //  });
+  //  }, []);
+  /* useEffect(() => {
 
         const handleMouseMove = (e: MouseEvent) => {
             requestAnimationFrame(() => {
@@ -53,5 +53,6 @@ export const Cursor: React.FC = () => {
         //animate-shadow-slide 
     );
 };
-*/}
+*/
+}
 // export default Cursor;
