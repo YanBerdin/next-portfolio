@@ -25,6 +25,8 @@
 2. Décision de fusion : PR #14 prête à passer ready-for-review puis merge vers `master` (le chat apparaîtra alors en production).
 3. Reste : 0.2 régénérer cv.md/PDF, 5.3 journalisation, 6.1–6.4 cartes/timeline/actions/tools (V2).
 
+**4.5 en cours** : bras vectoriel terminé (rapport `doc/chatbot-eval-results-vector.md`, 24/24, ~0,5 s) ; bras « corpus complet » à lancer côté utilisateur : `SUPABASE_URL= pnpm dev` puis `pnpm eval:chat -- --base http://localhost:3000 --label corpus`.
+
 ## Décisions récentes
 
 - Chronologie tranchée (0.4) : e-commerce janv. 2010 – mars 2018 ; Marché aux Affaires janv.–avr. 2017 (chevauchement assumé) ; Blackmoon Records 2000-2003 inclus comme activité parallèle au poste Levi's ; Levi's 1993-2010.
