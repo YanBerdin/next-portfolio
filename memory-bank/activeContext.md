@@ -21,11 +21,12 @@
 
 ## Prochaines étapes (ordre)
 
-1. **4.5** : comparaison RAG vs corpus complet avec les 20 questions de `doc/chatbot-eval-questions.md` (manuelle ou guidée).
-2. Décision de fusion : PR #14 prête à passer ready-for-review puis merge vers `master` (le chat apparaîtra alors en production).
-3. Reste : 0.2 régénérer cv.md/PDF, 5.3 journalisation, 6.1–6.4 cartes/timeline/actions/tools (V2).
+1. **Fusion de la PR #14** : passer ready-for-review puis merge vers `master` (le chat apparaîtra en production — vérifier que les 4 variables Vercel sont cochées Production).
+2. **0.2** : régénérer `doc-perso/cv.md` et le PDF (parcours 1993-2010).
+3. **5.3** : journalisation avec information et durée de conservation.
+4. **V2** : 6.1–6.4 cartes/timeline/actions/tools. Amélioration optionnelle RAG : « Qui es-tu ? » ne ramène pas `profil` dans le top-4.
 
-**4.5 en cours** : bras vectoriel terminé (rapport `doc/chatbot-eval-results-vector.md`, 24/24, ~0,5 s) ; bras « corpus complet » à lancer côté utilisateur : `SUPABASE_URL= pnpm dev` puis `pnpm eval:chat -- --base http://localhost:3000 --label corpus`.
+**4.5 clôturée (2026-12-18)** : vectoriel 24/24 (~2 s médiane) vs corpus complet 24/24 (~1,2 s médiane), factualité équivalente. **Décision : vectoriel conservé par défaut** (démonstration RAG, sources adaptées à la question, repli auto testé). Rapports : `doc/chatbot-eval-results-vector.md` + `doc/chatbot-eval-results-corpus.md` (généré chez l'utilisateur).
 
 ## Décisions récentes
 

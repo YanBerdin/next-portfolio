@@ -2,7 +2,7 @@
 
 **Status:** In Progress
 **Added:** 2026-12-16
-**Updated:** 2026-12-17
+**Updated:** 2026-12-18
 
 ## Original Request
 
@@ -82,7 +82,7 @@ Le corpus est petit : le RAG n'est pas indispensable techniquement. Il est conse
 
 ## Progress Tracking
 
-**Overall Status:** In Progress - ~80% (V1 livrée en PR #14 ; reste exécution/vérifications et hors-V1)
+**Overall Status:** In Progress - ~90% (V1 livrée, vérifiée E2E et comparée 4.5 ; reste 0.2, 5.3 et hors-V1)
 
 | ID | Description | Status | Notes |
 |----|-------------|--------|-------|
@@ -106,7 +106,7 @@ Le corpus est petit : le RAG n'est pas indispensable techniquement. Il est conse
 | 4.2 | Développer le pipeline d'embeddings | Complete ✅ | `scripts/ingest-knowledge.ts` ; exécution à faire |
 | 4.3 | Implémenter la recherche et le repli | Complete ✅ | `lib/chat/retrieval.ts` + RPC `match_portfolio_knowledge` |
 | 4.4 | Afficher les sources | Complete ✅ | Chips dans `PortfolioChat` ; `source-document`/`source-url` natifs écartés en V1 |
-| 4.5 | Comparer RAG et corpus complet | Not Started | Protocole prêt dans 2.4 |
+| 4.5 | Comparer RAG et corpus complet | Complete ✅ | Rapports vector (24/24) + corpus (24/24) ; vectoriel conservé par défaut (décision 2026-12-18) |
 | 5.1 | Ajouter les questions suggérées | Complete ✅ | Widget |
 | 5.2 | Limiter requêtes par IP et longueur des messages | Complete ✅ | RPC `register_chat_request` 20/10 min, 1000 chars, salt fourni le 2026-12-17 |
 | 5.3 | Journaliser avec information et durée de conservation | Not Started | Après 0.5 |
@@ -189,5 +189,14 @@ type ChatMessage = UIMessage<never, ChatDataParts> // parties `data-sources`, `d
 - Observation RAG utile pour l'analyse 4.5 : pour « Qui es-tu ? », `profil` n'est pas dans le top-4 (le modèle compense via `parcours`/`competences`) ; les sources restent pertinentes globalement mais la similarité n'est pas toujours celle attendue par le protocole (colonne « Sources » attendues de 2.4 vs réelles).
 - **Bras « corpus complet » restant (côté utilisateur)** : `SUPABASE_URL= pnpm dev` (var shell vide écrase `.env.local` → mode `full`), puis `pnpm eval:chat -- --base http://localhost:3000 --label corpus`. Comparer les deux rapports, trancher le comportement par défaut (critère du protocole : factualité + latence ; à ce stade le vectoriel est déjà rapide, 0,5 s en moyenne).
 - Rate limit mordu au réel pendant l'évaluation : 429 automatiques après 20 requêtes/10 min par IP — la gestion d'attente du script est nécessaire pour toute future évaluation longue.
+
+### 2026-12-18 — 4.5 clôturée : vectoriel conservé par défaut
+
+- **Bras corpus complet exécuté par l'utilisateur** (24/24 ok, mode `full`, médiane ~1,2 s, 7 sources statiques persistées). Factualité et refus identiques au vectoriel sur les 24 questions.
+- **Analyse comparative** : aucun gain de factualité du vectoriel (corpus trop petit) ; surcoût ~0,8-0,9 s (embedding + RPC) ; avantage du vectoriel : sources affichées adaptées à la question (4 docs pertinents) au lieu de la liste statique des 7 ; le full n'a aucune dépendance Supabase en prod.
+- **Décision utilisateur : garder le vectoriel par défaut** en production — démonstration RAG (objectif affiché de la tâche), sources pertinentes, coût négligeable, repli automatique déjà testé. Le critère strict du protocole (qui penchait corpus complet) est écarté sciemment : la démonstration prime sur les ~0,9 s.
+- Bug corrigé au passage : durée moyenne du rapport d'éval faussement divisée par 10 (`ec06410`).
+- **4.5 COMPLÈTE ✅** — rapports : `doc/chatbot-eval-results-vector.md` (24/24, ~2 s médiane) et `doc/chatbot-eval-results-corpus.md` (24/24, ~1,2 s médiane, généré chez l'utilisateur, à committer au besoin).
+- Observation RAG conservée pour amélioration future : « Qui es-tu ? » ne ramène pas `profil` dans le top-4 (réponse correcte quand même) — enrichir titre/frontmatter du doc profil si on veut fiabiliser.
 
 
