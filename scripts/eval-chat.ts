@@ -206,8 +206,7 @@ async function main(): Promise<void> {
       ? Math.round(
           okResults.reduce((sum, r) => sum + r.durationMs, 0) /
             okResults.length /
-            100 /
-            10
+            100
         ) / 10
       : 0
   const modes = new Set(okResults.map((r) => r.mode))
