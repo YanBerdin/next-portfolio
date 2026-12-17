@@ -200,3 +200,10 @@ type ChatMessage = UIMessage<never, ChatDataParts> // parties `data-sources`, `d
 - Observation RAG conservée pour amélioration future : « Qui es-tu ? » ne ramène pas `profil` dans le top-4 (réponse correcte quand même) — enrichir titre/frontmatter du doc profil si on veut fiabiliser.
 
 
+
+### 2026-12-18 — Mise en production
+
+- **PR #14 passée ready-for-review puis fusionnée** (`Merge pull request #14`, commit `ac6afd5` sur `master`).
+- **Production vérifiée** : widget « Poser une question » en SSR sur `https://www.yanberdin.com` ; POST `/api/chat` en streaming, mode vectoriel (4 sources `transient: false`). Les variables Vercel Production étaient déjà correctes (la clé Mistral y était posée avant Preview).
+- Statut : **V1 en production**. Reste : 0.2 (cv.md/PDF), 5.3 (journalisation), 6.x (V2).
+- Entretien : Supabase `portfolio-chatbot` en pause > 7 jours sans trafic → repli corpus complet automatique ; réactiver le projet depuis le dashboard Supabase si besoin. Secret de bypass Vercel encore actif — l'utilisateur peut le régénérer depuis Settings > Deployment Protection.

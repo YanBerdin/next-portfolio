@@ -21,10 +21,11 @@
 
 ## Prochaines étapes (ordre)
 
-1. **Fusion de la PR #14** : passer ready-for-review puis merge vers `master` (le chat apparaîtra en production — vérifier que les 4 variables Vercel sont cochées Production).
-2. **0.2** : régénérer `doc-perso/cv.md` et le PDF (parcours 1993-2010).
-3. **5.3** : journalisation avec information et durée de conservation.
-4. **V2** : 6.1–6.4 cartes/timeline/actions/tools. Amélioration optionnelle RAG : « Qui es-tu ? » ne ramène pas `profil` dans le top-4.
+1. **0.2** : régénérer `doc-perso/cv.md` et le PDF (parcours 1993-2010).
+2. **5.3** : journalisation avec information et durée de conservation.
+3. **V2** : 6.1–6.4 cartes/timeline/actions/tools. Amélioration optionnelle RAG : « Qui es-tu ? » ne ramène pas `profil` dans le top-4.
+
+**PR #14 fusionnée (2026-12-18, commit `ac6afd5`) et vérifiée en production** : widget SSR présent sur `https://www.yanberdin.com`, `/api/chat` en streaming en mode vectoriel (4 sources non-transient). La V1 du chatbot est terminée et en ligne. Entretien : si Supabase `portfolio-chatbot` se met en pause (> 7 jours sans trafic), la route bascule automatiquement en mode corpus complet — relancer l'ingestion après réactivation seulement si le corpus change (l'upsert est idempotent).
 
 **4.5 clôturée (2026-12-18)** : vectoriel 24/24 (~2 s médiane) vs corpus complet 24/24 (~1,2 s médiane), factualité équivalente. **Décision : vectoriel conservé par défaut** (démonstration RAG, sources adaptées à la question, repli auto testé). Rapports : `doc/chatbot-eval-results-vector.md` + `doc/chatbot-eval-results-corpus.md` (généré chez l'utilisateur).
 
