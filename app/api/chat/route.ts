@@ -91,7 +91,12 @@ export async function POST(req: Request): Promise<Response> {
         messages: await convertToModelMessages(messages),
       })
       writer.merge(
-        toUIMessageStream({ stream: result.stream, sendStart: false })
+        toUIMessageStream({
+          stream: result.stream,
+          sendStart: false,
+          onError: (error: unknown): string =>
+            error instanceof Error ? error.message : String(error),
+        })
       )
     },
     onError: () => 'Une erreur est survenue. Réessayez dans quelques instants.',
