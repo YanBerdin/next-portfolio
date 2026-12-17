@@ -15,7 +15,8 @@
     "check:clarity": "node scripts/check-clarity.js",
     "check:clarity:api": "node scripts/check-clarity-api.js",
     "check:clarity:consent": "node scripts/check-clarity-consent.js",
-    "ingest:knowledge": "tsx --env-file=.env.local scripts/ingest-knowledge.ts"
+    "ingest:knowledge": "tsx --env-file=.env.local scripts/ingest-knowledge.ts",
+    "eval:chat": "tsx --env-file=.env.local scripts/eval-chat.ts"
   },
   "dependencies": {
     "@ai-sdk/mistral": "^4.0.101",
