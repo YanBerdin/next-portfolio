@@ -99,7 +99,7 @@ export const measuredResults = [
   },
   {
     label: "Couche d'accès aux données",
-    value: '48 modules DAL · 26 schémas Zod',
+    value: '41 modules DAL + 6 helpers · 26 schémas Zod',
     detail:
       "Modules server-only retournant un DALResult<T>, entrées et sorties validées par Zod, variables d'environnement typées et vérifiées au démarrage (T3 Env).",
   },

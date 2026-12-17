@@ -95,6 +95,7 @@ export function Contact() {
                     <Input
                       id="firstname"
                       placeholder=""
+                      name="firstname"
                       type="text"
                       autoComplete="given-name"
                       required
@@ -106,6 +107,7 @@ export function Contact() {
                     <Input
                       id="lastname"
                       placeholder=""
+                      name="lastname"
                       type="text"
                       autoComplete="family-name"
                     />
@@ -136,7 +138,12 @@ export function Contact() {
                 >
                   <LabelInputContainer className="mb-4">
                     <Label htmlFor="Subject">Objet</Label>
-                    <Input id="Subject" placeholder="" type="text" />
+                    <Input
+                      id="Subject"
+                      placeholder=""
+                      name="subject"
+                      type="text"
+                    />
                   </LabelInputContainer>
                 </motion.div>
                 <motion.div

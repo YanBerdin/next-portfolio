@@ -296,17 +296,17 @@ export const timelineData = [
   {
     id: 4,
     company: 'Gérant e-commerce - eBay & Amazon',
-    period: 'Janv. 2010 - Mars 2017',
+    period: 'Janv. 2010 - Mars 2018',
     description: 'Gestion de 15k commandes/an.',
     imageUrl: '/timelineData-assets/ebay-logo-208.jpeg',
     alt: 'Logo de la marque eBay',
   },
   {
     id: 5,
-    company: 'Responsable - Levi’s Store',
-    period: 'Mars 2006 - Mars 2009',
+    company: 'Manager - Levi’s Store (Dijon)',
+    period: '1993 - 2010',
     description:
-      "Leadership proactif d'une équipe de 8 collaborateurs, axé sur la performance.",
+      "Conseiller de vente, assistant manager puis manager. Leadership d'une équipe de 8 collaborateurs, +15 % de CA/an.",
     imageUrl: '/timelineData-assets/levis_logo.png',
     alt: "Logo de la marque Levi's",
   },
@@ -314,17 +314,10 @@ export const timelineData = [
     id: 6,
     company: 'Cogérant - Blackmoon Records',
     period: 'Janv. 2000 - Févr. 2003',
-    description: 'Spécialiste en import de vinyles musique électronique.',
+    description:
+      'Spécialiste en import de vinyles musique électronique, en activité parallèle au poste chez Levi’s.',
     imageUrl: '/timelineData-assets/levis_logo.png',
-    alt: "Logo de la marque Levi's",
-  },
-  {
-    id: 7,
-    company: 'Assistant Responsable - Levi’s Store',
-    period: 'Janv. 1998 - Févr. 2006',
-    description: "Dynamisation et leadership d'une équipe de 8 collaborateurs.",
-    imageUrl: '/timelineData-assets/levis_logo.png',
-    alt: "Logo de la marque Levi's",
+    alt: 'Disquaire Blackmoon Records, vinyles de musique électronique',
   },
 ]
 
