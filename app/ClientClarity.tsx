@@ -7,13 +7,6 @@ export default function ClientClarity() {
 
   useEffect(() => {
     try {
-      // Persist consent automatically and initialize Clarity immediately.
-      try {
-        localStorage.setItem('analytics_consent', 'granted')
-      } catch {}
-      // Initialize analytics
-      enableClarity()
-      // Keep test hook for integration tests
       window.__enableClarity = enableClarity
     } catch {}
   }, [])

@@ -26,10 +26,11 @@ const TIMELINE_ITEMS = [
       '15 000 commandes/an · Gold Power Seller · Stocks & logistique',
   },
   {
-    period: '2003 – 2010',
-    title: 'Responsable de magasin',
-    company: "Original Levi's Store",
-    description: 'Équipe de 8 personnes · +15 % CA/an',
+    period: '1993 – 2010',
+    title: 'Manager de magasin',
+    company: "Original Levi's Store (Dijon)",
+    description:
+      'Conseiller de vente, assistant manager puis manager · Équipe de 8 personnes · +15 % CA/an',
   },
 ] as const
 

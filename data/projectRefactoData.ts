@@ -22,7 +22,7 @@ export const Repositories = [
       '🏗️ ARCHITECTURE & STACK TECHNIQUE',
       '',
       '• Next.js App Router : Routes publiques (marketing) / protégées (admin) avec SSR streaming et Turbopack',
-      '• Clean Architecture : Data Access Layer (DAL) server-only, 37 modules + 6 helpers',
+      '• Clean Architecture : Data Access Layer (DAL) server-only, 41 modules + 6 helpers',
       '• Database PostgreSQL : 36 tables, 100% RLS, 115 migrations SQL, extensions (pgcrypto, pg_trgm, unaccent)',
       '• Authorization : Modèle hiérarchique user(0) < editor(1) < admin(2) avec fonction SQL has_min_role()',
       '• Type Safety : Zod validation + T3 Env pour environment variables',
