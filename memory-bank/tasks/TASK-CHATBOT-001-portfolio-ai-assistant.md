@@ -1,0 +1,166 @@
+# TASK-CHATBOT-001 - Portfolio AI Assistant (RAG Foundation & Future Interactive Experience)
+
+**Status:** In Progress
+**Added:** 2026-12-16
+**Updated:** 2026-12-17
+
+## Original Request
+
+Créer un chatbot personnalisé pour mon portfolio afin de présenter mon parcours, mes compétences, mes projets et mon expérience professionnelle.
+
+L'objectif est de construire une première version basée sur un système RAG (Retrieval Augmented Generation) utilisant Next.js, TypeScript et Supabase, tout en concevant l'architecture dès le départ pour permettre une évolution future vers une expérience interactive avancée incluant des cartes de projets, des timelines de carrière, des composants UI dynamiques et des outils spécialisés.
+
+Le chatbot doit être un projet démontrant des compétences réelles en développement full-stack, architecture logicielle, IA générative et conception d'expérience utilisateur.
+
+---
+
+## Thought Process
+
+Un widget tiers apporte peu à un portfolio de développeur. Une solution personnalisée démontre la maîtrise de Next.js et TypeScript, l'intégration de modèles d'IA, un système RAG, une architecture évolutive, la gestion des coûts, de la sécurité et des performances, et une réflexion produit.
+
+Principe "evolutionary architecture" : la V1 répond correctement aux questions sur le profil, les projets et les compétences. Les évolutions ne doivent pas imposer de refonte (connaissances découplées de l'interface, sources structurées, métadonnées).
+
+Le corpus est petit : le RAG n'est pas indispensable techniquement. Il est conservé comme démonstration, et comparé à une version "corpus complet dans le prompt".
+
+---
+
+## Décisions
+
+### Contenus
+
+- La page Eid Lab est supprimée (`app/eid-lab/page.tsx`, `components/EidLabCandidature.tsx`). Cela règle les écarts "dix ans", "27 tables" et "Alternant".
+- Disponibilité de référence : "CDI, alternance ou mission longue" (`Hero`).
+- Parcours de référence : **Conseiller de vente, assistant manager puis manager - Original Levi's Store (Dijon), 1993 - 2010**.
+  - Reporté partout : `About.tsx`, `data/index.ts` (fait le 2026-12-17) ; `doc-perso/cv.md` et PDF restent à régénérer (0.2).
+  - `timelineData` : "Cogérant - Blackmoon Records" (2000-2003) tranché le 2026-12-17 : **inclus comme activité parallèle** au poste Levi's.
+- Le corpus est un Markdown relu, versionné dans Git. `data/` n'est pas indexé tel quel.
+
+### Modèles (option gratuite)
+
+- Génération et embeddings : **Mistral, mode gratuit** (embeddings : `mistral-embed`, 1024 dimensions).
+- Désactiver l'usage des données pour l'entraînement (Admin > Privacy > "Anonymous improvement data").
+- Relever les limites réelles dans la console et vérifier que les conditions acceptent un usage public : le mode gratuit est présenté pour l'évaluation et le prototypage.
+- Fournisseur isolé derrière l'AI SDK, pour pouvoir passer à un modèle payant sans refonte.
+- Écarté : Gemini gratuit (les conditions imposent l'offre payante pour les utilisateurs de l'EEE).
+
+### Architecture
+
+- Route `app/api/chat/route.ts`, AI SDK 7. ✅ Livré (commit `2a5aeef`).
+- Réponses en flux avec parties typées, à la place d'un JSON global. ✅ Format V1 : `text` + `data-sources`.
+- Le modèle renvoie l'identifiant d'un projet ; URL et technologies viennent des fichiers.
+- Repli sur le corpus complet si Supabase ne répond pas (pause après une semaine d'inactivité sur l'offre gratuite). ✅ `lib/chat/retrieval.ts` (+ repli si `MISTRAL_API_KEY` absente côté embeddings) ; en repli `data-sources` est `transient`.
+- Ne pas utiliser la base de production de Rouge Cardinal. ✅ Projet dédié `portfolio-chatbot` (`etryiwrxtqxqoxfolfxp`, eu-west-3).
+- Dépendances ajoutées : `ai@7`, `@ai-sdk/mistral`, `@ai-sdk/react`, `zod`, `@supabase/supabase-js` (+ `tsx` devDep pour l'ingestion).
+- `MISTRAL_API_KEY` et la clé Supabase restent côté serveur (pas de préfixe `NEXT_PUBLIC_`). ✅
+- Clé Supabase : **Secret key** (`sb_secret_...`) dans `SUPABASE_SERVICE_ROLE_KEY` (migrée depuis les legacy keys, retrait prévu début 2027). `MISTRAL_API_KEY` créée avec portée « connecteurs privé ».
+- Prompt système limité au corpus : refus hors sujet, résistance aux injections ("ignore tes instructions"), pas d'invention de dates ou de chiffres. ✅ `lib/chat/prompt.ts`.
+- Vercel : `maxDuration = 60` fixé sur la route. ✅
+- Supabase Auth SSR (instruction `getAll`/`setAll`) : non applicable en V1 (chat anonyme, pas d'auth) ; pattern à respecter si une auth est ajoutée.
+- Schéma Supabase en **déclaratif** (`supabase/schemas/`, 5 fichiers par entité) + migration générée conservée + `migrations.md`, conformément à l'instruction "Declarative Database Schema". ✅ Commits `51e9160`, `ceb43e2`.
+- Durcissement base : extension `vector` en schéma `extensions`, `search_path` figé, `EXECUTE` révoqué (grant `service_role`), tables en déni par défaut pour `anon`/`authenticated`. ✅ Advisor 0 WARN.
+
+---
+
+## Points ouverts
+
+- [x] Modules DAL : compté le 2026-12-16 dans `rougecardinalcompany/lib/dal` (commit `af70b121`) : **48 fichiers = 41 modules + 1 fallback + 6 helpers**. Corrigé le 2026-12-17 en "41 modules + 6 helpers" (`rougeCardinalCaseStudy.ts`, `projectRefactoData.ts`).
+- [x] Fin de la période e-commerce : tranché le 2026-12-17 — **janv. 2010 – mars 2018**, Marché aux Affaires janv.-avr. 2017 (chevauchement assumé), appliqué aux sources.
+- [ ] Test E2E de la route : preview protégé par Vercel SSO — désactiver la protection (test automatisé par l'agent) ou test manuel (questions de `doc/chatbot-eval-questions.md`). **En attente de décision.**
+
+---
+
+## Implementation Plan
+
+1. **Prérequis** : nettoyage des contenus, consentement Clarity, bug du formulaire. ✅ (commit `83000f4`)
+2. **Knowledge Base** : corpus, métadonnées, questions d'évaluation. ✅
+3. **Chat MVP** : route en streaming avec corpus complet, UI minimale. ✅ (commit `2a5aeef`)
+4. **RAG** : pgvector, ingestion, recherche, sources affichées. ✅ code (`51e9160`, `ceb43e2`) — ingestion à exécuter.
+5. **UX & Monitoring** : suggestions, limites, journalisation. Suggestions ✅ ; limites ✅ ; journalisation (5.3) à faire.
+6. **Future Ready** : cartes, timeline, actions, outils IA. Hors V1.
+
+---
+
+## Progress Tracking
+
+**Overall Status:** In Progress - ~80% (V1 livrée en PR #14 ; reste exécution/vérifications et hors-V1)
+
+| ID | Description | Status | Notes |
+|----|-------------|--------|-------|
+| 0.1 | Supprimer la page et le composant Eid Lab | Complete ✅ | Commit `83000f4` |
+| 0.2 | Corriger le parcours Levi's dans `About.tsx` | Complete ✅ | 1993-2010 ; aussi `data/index.ts` ; cv.md/PDF restent (voir note) |
+| 0.3 | Corriger `timelineData` (`data/index.ts`) | Complete ✅ | Blackmoon conservé comme activité parallèle |
+| 0.4 | Trancher les points ouverts | Complete ✅ | DAL 41+6 ; e-commerce 2010-2018 tranché |
+| 0.5 | Demander réellement le consentement Clarity | Complete ✅ | `ClientClarity.tsx` sans auto-grant + `ConsentBanner.tsx` `useSyncExternalStore` |
+| 0.6 | Ajouter `name` aux champs Prénom, Nom, Objet | Complete ✅ | `Contact.tsx` |
+| 0.7 | Aligner le nombre de modules DAL | Complete ✅ | « 41 modules + 6 helpers » |
+| 1.1 | Définir l'architecture et les frontières métier | Complete ✅ | Voir `memory-bank/systemPatterns.md` |
+| 1.2 | Définir les contrats des parties typées | Complete ✅ | `lib/chat/types.ts` |
+| 2.1 | Rédiger le corpus (profil, parcours, compétences) | Complete ✅ | `data/knowledge/01-03` |
+| 2.2 | Rédiger le corpus projets | Complete ✅ | `data/knowledge/10-13` |
+| 2.3 | Définir les métadonnées | Complete ✅ | Frontmatter id/title/type/tags |
+| 2.4 | Écrire une vingtaine de questions avec réponses attendues | Complete ✅ | `doc/chatbot-eval-questions.md` |
+| 3.1 | Créer le compte Mistral et configurer la confidentialité | Complete ✅ | Mode gratuit, portée « connecteurs privé » |
+| 3.2 | Développer la route de chat en streaming | Complete ✅ | `app/api/chat/route.ts`, commit `2a5aeef` |
+| 3.3 | Développer le composant Chat UI | Complete ✅ | `components/chat/PortfolioChat.tsx` |
+| 4.1 | Configurer pgvector | Complete ✅ | `vector(1024)`, appliqué + durci sur le projet distant |
+| 4.2 | Développer le pipeline d'embeddings | Complete ✅ | `scripts/ingest-knowledge.ts` ; exécution à faire |
+| 4.3 | Implémenter la recherche et le repli | Complete ✅ | `lib/chat/retrieval.ts` + RPC `match_portfolio_knowledge` |
+| 4.4 | Afficher les sources | Complete ✅ | Chips dans `PortfolioChat` ; `source-document`/`source-url` natifs écartés en V1 |
+| 4.5 | Comparer RAG et corpus complet | Not Started | Protocole prêt dans 2.4 |
+| 5.1 | Ajouter les questions suggérées | Complete ✅ | Widget |
+| 5.2 | Limiter requêtes par IP et longueur des messages | Complete ✅ | RPC `register_chat_request` 20/10 min, 1000 chars, salt fourni le 2026-12-17 |
+| 5.3 | Journaliser avec information et durée de conservation | Not Started | Après 0.5 |
+| 5.4 | Masquer le chat dans Clarity | Complete ✅ | `data-clarity-mask="true"` |
+| 6.1 | Cartes de projets | Not Started | Hors V1 |
+| 6.2 | Timeline de carrière | Not Started | Hors V1 |
+| 6.3 | Actions contextuelles | Not Started | Hors V1 |
+| 6.4 | AI Tools (Function Calling) | Not Started | Hors V1 |
+
+## Format de réponse
+
+| Version | Parties du flux |
+|---------|-----------------|
+| V1 | `text`, `data-sources` |
+| V2+ | + `data-project-card`, `data-timeline`, `data-actions` |
+
+```ts
+type ChatDataParts = {
+  sources: { id: string; title: string }[]
+  'project-card': { projectId: string }
+  timeline: { eventIds: string[] }
+  actions: { kind: 'github' | 'cv' | 'contact' }[]
+}
+
+type ChatMessage = UIMessage<never, ChatDataParts> // parties `data-sources`, `data-project-card`, ...
+```
+
+À évaluer en 4.4 : l'AI SDK fournit déjà des parties `source-document` / `source-url`, ce qui pourrait remplacer `data-sources`.
+
+---
+
+## Progress Log
+
+### 2026-12-16
+
+- Création de la tâche : chatbot portfolio basé sur RAG, architecture évolutive, Next.js, TypeScript et Supabase.
+- Analyse de faisabilité : faisable sans refonte.
+- Décisions : suppression d'Eid Lab, parcours Levi's clarifié, Mistral en mode gratuit, parties typées, repli sans base.
+- Vérification contre le code : DAL compté (41 + 1 + 6), contradictions sur les dates e-commerce et Levi's relevées, bugs Clarity et formulaire confirmés, dépendances et sécurité de la route ajoutées.
+- Choix Vercel AI SDK, installation des skills (`npx skills add vercel/ai`, `npx skills add supabase/agent-skills`).
+- Clé Mistral : portée « connecteurs privé » retenue. Supabase : migration vers les clés publishable/secret (legacy retirées début 2027) ; **Secret key** pour le serveur.
+- Projet Supabase dédié créé : `portfolio-chatbot` (`etryiwrxtqxqoxfolfxp`, eu-west-3, 0 $/mois). Base Rouge Cardinal intouchable.
+- Clés renseignées en local et sur Vercel par l'utilisateur (sans les partager dans le chat).
+
+### 2026-12-17
+
+- Commits poussés sur `vibe/chatbot-rag-d8d662` (PR #14) :
+  - `83000f4` prérequis contenus (Eid Lab, Levi's, DAL, Clarity, Contact) ;
+  - `2a5aeef` V1 chatbot complète (route streaming, UI, corpus, ingestion, doc d'éval) ;
+  - `b61b8f3` refactor TypeScript (Zod + `validateUIMessages`, type guard `isKnowledgeRow`, types de retour explicites, `readonly`) ;
+  - `51e9160` schéma déclaratif `supabase/schemas/` + migration + `migrations.md` ;
+  - `ceb43e2` durcissement (Advisor 0 WARN ; extension `vector` en schéma `extensions`, `search_path` figé, EXECUTE révoqué, déni par défaut tables) ;
+  - `f4f5a76` script d'ingestion : `tsx --env-file=.env.local` (tsx ne charge pas `.env.local` nativement ; testé OK sur Node 22).
+- Vérification distante (MCP `execute_sql`) : schéma appliqué, mais table `portfolio_knowledge` **vide** (0 ligne) — ingestion à lancer par l'utilisateur : `pnpm pull && pnpm ingest:knowledge`.
+- Variables Vercel : 3 posées par l'utilisateur ; `CHAT_RATE_LIMIT_SALT` fourni (chaîne aléatoire 64 hex, à poser sur Vercel + `.env.local`).
+- Bloquer identifié : preview Vercel protégé par Vercel Authentication (SSO) → test E2E impossible par curl sans désactiver la protection ; décision demandée à l'utilisateur (désactiver pour tester, ou test manuel) — sans réponse à ce jour.
+- Création du memory bank de `next-portfolio` (`projectbrief`, `productContext`, `systemPatterns`, `techContext`, `activeContext`, `progress`, `tasks/`) et initialisation de cette tâche.
