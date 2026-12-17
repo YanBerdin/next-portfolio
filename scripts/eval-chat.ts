@@ -27,28 +27,24 @@ const bypassHeaders: Readonly<Record<string, string>> = bypassSecret
   : {}
 
 const docPath = 'doc/chatbot-eval-questions.md'
-const doc = await readFile(docPath, 'utf8')
 
-const questions: readonly EvalQuestion[] = doc
-  .split('\n')
-  .map((line): EvalQuestion | null => {
-    const match = /^\|\s*(\d+)\s*\|\s*(.+?)\s*\|/.exec(line)
-    if (!match) return null
-    return { id: Number(match[1]), question: match[2] }
-  })
-  .filter((q): q is EvalQuestion => q !== null)
+function parseQuestions(doc: string): readonly EvalQuestion[] {
+  return doc
+    .split('\n')
+    .map((line): EvalQuestion | null => {
+      const match = /^\|\s*(\d+)\s*\|\s*(.+?)\s*\|/.exec(line)
+      if (!match) return null
+      return { id: Number(match[1]), question: match[2] }
+    })
+    .filter((q): q is EvalQuestion => q !== null)
+}
 
-const horsSujetSection = doc.split('## Hors sujet')[1]?.split('##')[0] ?? ''
-const horsSujet: readonly string[] = horsSujetSection
-  .split('\n')
-  .map((line) => /-\s*«\s*(.+?)\s*»/.exec(line)?.[1])
-  .filter((q): q is string => typeof q === 'string')
-
-if (questions.length === 0 || horsSujet.length === 0) {
-  console.error(
-    `Questions introuvables dans ${docPath} (${questions.length} questions, ${horsSujet.length} hors sujet).`
-  )
-  process.exit(1)
+function parseHorsSujet(doc: string): readonly string[] {
+  const section = doc.split('## Hors sujet')[1]?.split('##')[0] ?? ''
+  return section
+    .split('\n')
+    .map((line) => /-\s*«\s*(.+?)\s*»/.exec(line)?.[1])
+    .filter((q): q is string => typeof q === 'string')
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -102,7 +98,9 @@ async function postQuestion(question: string): Promise<StreamOutcome> {
         .split('\n')
         .find((line) => line.startsWith('data: '))
       if (!dataLine) continue
-      const payload: unknown = JSON.parse(dataLine.slice(6))
+      const payloadText = dataLine.slice(6)
+      if (payloadText === '[DONE]') continue
+      const payload: unknown = JSON.parse(payloadText)
       if (!isRecord(payload)) continue
       if (payload.type === 'text-delta' && typeof payload.delta === 'string') {
         answer += payload.delta
@@ -182,55 +180,71 @@ async function evaluate(
   return results
 }
 
-console.log(
-  `Évaluation « ${label} » sur ${base} : ${questions.length} questions + ${horsSujet.length} hors sujet.`
-)
-const mainResults = await evaluate(
-  questions.map((q) => q.question),
-  1
-)
-const offTopicResults = await evaluate(horsSujet, 1000)
+async function main(): Promise<void> {
+  const doc = await readFile(docPath, 'utf8')
+  const questions = parseQuestions(doc)
+  const horsSujet = parseHorsSujet(doc)
+  if (questions.length === 0 || horsSujet.length === 0) {
+    console.error(
+      `Questions introuvables dans ${docPath} (${questions.length} questions, ${horsSujet.length} hors sujet).`
+    )
+    process.exit(1)
+  }
+  console.log(
+    `Évaluation « ${label} » sur ${base} : ${questions.length} questions + ${horsSujet.length} hors sujet.`
+  )
+  const mainResults = await evaluate(
+    questions.map((q) => q.question),
+    1
+  )
+  const offTopicResults = await evaluate(horsSujet, 1000)
 
-const all = [...mainResults, ...offTopicResults]
-const okResults = all.filter((r) => r.status === 'ok')
-const avgSeconds =
-  okResults.length > 0
-    ? Math.round(
-        okResults.reduce((sum, r) => sum + r.durationMs, 0) /
-          okResults.length /
-          100 /
-          10
-      ) / 10
-    : 0
-const modes = new Set(okResults.map((r) => r.mode))
-const failures = all.filter((r) => r.status !== 'ok').length
+  const all = [...mainResults, ...offTopicResults]
+  const okResults = all.filter((r) => r.status === 'ok')
+  const avgSeconds =
+    okResults.length > 0
+      ? Math.round(
+          okResults.reduce((sum, r) => sum + r.durationMs, 0) /
+            okResults.length /
+            100 /
+            10
+        ) / 10
+      : 0
+  const modes = new Set(okResults.map((r) => r.mode))
+  const failures = all.filter((r) => r.status !== 'ok').length
 
-const lines: string[] = [
-  `# Évaluation chatbot — ${label}`,
-  '',
-  `- Base : \`${base}\``,
-  `- Date : ${new Date().toISOString()}`,
-  `- Modes observés : ${[...modes].join(', ') || 'aucun'}`,
-  `- Réponses ok : ${okResults.length}/${all.length} · Durée moyenne : ${avgSeconds} s`,
-  '',
-  '| # | Question | Mode | Sources | Durée (s) | Statut |',
-  '|---|----------|------|---------|-----------|--------|',
-  ...all.map(
-    (r) =>
-      `| ${r.id} | ${r.question.replaceAll('|', '\\|').slice(0, 80)} | ${r.mode} | ${r.sourceIds.join(', ') || '—'} | ${Math.round(r.durationMs / 100) / 10} | ${r.status} |`
-  ),
-  '',
-  '## Réponses',
-  '',
-  ...all.flatMap((r) => [
-    `### ${r.id}. ${r.question}`,
+  const lines: string[] = [
+    `# Évaluation chatbot — ${label}`,
     '',
-    r.answer || `_(aucune réponse — ${r.status})_`,
+    `- Base : \`${base}\``,
+    `- Date : ${new Date().toISOString()}`,
+    `- Modes observés : ${[...modes].join(', ') || 'aucun'}`,
+    `- Réponses ok : ${okResults.length}/${all.length} · Durée moyenne : ${avgSeconds} s`,
     '',
-  ]),
-]
-const outPath = `doc/chatbot-eval-results-${label}.md`
-await writeFile(outPath, lines.join('\n'), 'utf8')
-console.log(
-  `Rapport écrit : ${outPath} (${okResults.length}/${all.length} ok, échecs : ${failures}).`
-)
+    '| # | Question | Mode | Sources | Durée (s) | Statut |',
+    '|---|----------|------|---------|-----------|--------|',
+    ...all.map(
+      (r) =>
+        `| ${r.id} | ${r.question.replaceAll('|', '\\|').slice(0, 80)} | ${r.mode} | ${r.sourceIds.join(', ') || '—'} | ${Math.round(r.durationMs / 100) / 10} | ${r.status} |`
+    ),
+    '',
+    '## Réponses',
+    '',
+    ...all.flatMap((r) => [
+      `### ${r.id}. ${r.question}`,
+      '',
+      r.answer || `_(aucune réponse — ${r.status})_`,
+      '',
+    ]),
+  ]
+  const outPath = `doc/chatbot-eval-results-${label}.md`
+  await writeFile(outPath, lines.join('\n'), 'utf8')
+  console.log(
+    `Rapport écrit : ${outPath} (${okResults.length}/${all.length} ok, échecs : ${failures}).`
+  )
+}
+
+main().catch((error: unknown): void => {
+  console.error(error instanceof Error ? error.message : error)
+  process.exit(1)
+})
