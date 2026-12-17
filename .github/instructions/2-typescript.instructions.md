@@ -67,6 +67,43 @@ description: APPLY TypeScript best practices WHEN writing TS code
 - Primitive aliases: `type ID = string | number`
 - Mapped types and utility types
 
+## Identifiers (IDs)
+
+**Architecture decision (2026-12-15): no branded types by default.**
+
+Branded types (`type SpectacleId = number & { __brand: "SpectacleId" }`, `z.brand()`) are deliberately **not** used project-wide. This is a choice, not an oversight:
+
+- Types come from `z.infer<>` and generated Supabase types, which stay plain `number`
+- The same ID has three representations (`bigint` in DB/DAL, `string` in forms, `number` in client DTOs — see "BigInt Serialization Pattern" in `memory-bank/systemPatterns.md`); every conversion would have to re-apply the brand
+- The real risk (swapped arguments) is limited to a small surface and is solved more cheaply by named parameters
+
+Audit and rationale: `doc/AUDIT-ID-PARAMETERS-2026-12-15.md`.
+
+**Rule: a function taking two or more IDs MUST take a named object parameter.**
+
+```typescript
+// ❌ Swapping arguments compiles silently: both are numbers
+export async function addSpectaclePhoto(
+  spectacleId: number,
+  mediaId: number,
+  ordre: number,
+): Promise<DALResult<null>>
+
+// ✅ Each ID is named at the call site
+export async function addSpectaclePhoto(input: {
+  spectacleId: number;
+  mediaId: number;
+  ordre: number;
+}): Promise<DALResult<null>>
+
+addSpectaclePhoto({ spectacleId, mediaId, ordre: 0 });
+```
+
+- Applies to DAL functions, Server Actions and helpers — including two arrays of IDs (`mediaIds`, `tagIds`)
+- Server Actions receiving IDs from the client take `input: unknown` and validate with Zod (`z.coerce.number().int().positive()`), never raw `string` IDs passed straight to the DAL
+- A single ID stays positional: `getSpectacleById(id)`
+- Introduce `z.brand()` only for a specific domain where named parameters are not enough (e.g. IDs flowing through many layers and generic helpers); document it in `memory-bank/systemPatterns.md`
+
 ## Nullability
 
 **Handle null/undefined explicitly:**

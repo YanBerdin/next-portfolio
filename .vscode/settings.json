@@ -1,5 +1,5 @@
 {
-    "typescript.tsdk": "node_modules/typescript/lib",
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
     "workbench.colorCustomizations": {
         "editorBracketHighlight.foreground1": "#fac928",
         "editorBracketHighlight.foreground2": "#c122e9",
