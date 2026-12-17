@@ -32,3 +32,8 @@ begin
   return v_count;
 end;
 $$;
+
+revoke execute on function public.register_chat_request(text, integer, integer)
+  from public, anon, authenticated;
+grant execute on function public.register_chat_request(text, integer, integer)
+  to service_role;

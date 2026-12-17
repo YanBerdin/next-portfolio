@@ -5,3 +5,5 @@ create table if not exists public.chat_rate_limit (
 );
 
 alter table public.chat_rate_limit enable row level security;
+
+revoke all on public.chat_rate_limit from anon, authenticated;
