@@ -13,15 +13,17 @@
 | Schéma Supabase distant appliqué + durci | ✅ (Advisor 0 WARN) |
 | Table `portfolio_knowledge` | ⏳ **Vide** — ingestion non exécutée |
 | Script d'ingestion `.env.local` | ✅ corrigé le 2026-12-17 (`tsx --env-file=.env.local`) |
-| Variables Vercel | ✅ 3 posées ; `CHAT_RATE_LIMIT_SALT` fourni le 2026-12-17, pose à confirmer |
-| Test E2E route `/api/chat` | ⏳ bloqué : preview protégé par Vercel SSO |
+| Variables Vercel | ✅ Production + Preview (clé Mistral vérifiée côté preview) |
+| Fournisseur IA | ✅ **Mistral pay-as-you-go** activé (mode gratuit API supprimé par Mistral, 402 code 2314) |
+| Test E2E route `/api/chat` (preview) | ✅ **Mode repli validé** : streaming texte réel, refus hors sujet, résistance injection |
+| Mode vectoriel (RAG) | ⏳ En attente de l'ingestion |
 
 ## Prochaines étapes (ordre)
 
-1. **Utilisateur** : `pnpm pull && pnpm ingest:knowledge` sur sa machine → attendu « OK : 7 documents indexés ».
-2. **Agent** : vérifier à distance (MCP `execute_sql`, projet `etryiwrxtqxqoxfolfxp`) : `select count(*), vector_dims(embedding) from public.portfolio_knowledge;` (attendu 7 lignes / 1024 dims) + test RPC `match_portfolio_knowledge`.
-3. **Décision utilisateur en attente** : désactiver Vercel Authentication sur les previews (pour test E2E par l'agent via curl : mode vectoriel 4 sources / mode repli 7 sources transient / hors sujet / rate limit) **ou** garder la protection et tester manuellement avec `doc/chatbot-eval-questions.md`.
-4. Comparaison RAG vs corpus complet (4.5) avec les 20 questions.
+1. **Utilisateur** : `pnpm ingest:knowledge` → attendu « OK : 7 documents indexés ».
+2. **Agent** : vérifier la table (7 lignes / 1024 dims) puis retester : mode vectoriel attendu (4 sources, non transient).
+3. Rate limit E2E (20 req/10 min) — optionnel, consomme ~20 appels Mistral (~centimes).
+4. Comparaison RAG vs corpus complet (4.5) avec les 20 questions de `doc/chatbot-eval-questions.md`.
 5. Reste hors V1 : 0.2 régénérer cv.md/PDF, 5.3 journalisation, 6.1–6.4 cartes/timeline/actions/tools.
 
 ## Décisions récentes
