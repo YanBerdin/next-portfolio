@@ -94,8 +94,14 @@ export async function POST(req: Request): Promise<Response> {
         toUIMessageStream({
           stream: result.stream,
           sendStart: false,
-          onError: (error: unknown): string =>
-            error instanceof Error ? error.message : String(error),
+          onError: (error: unknown): string => {
+            if (error instanceof Error) {
+              console.error('[chat] stream error:', error.message)
+            } else {
+              console.error('[chat] stream error inconnu:', error)
+            }
+            return 'Une erreur est survenue. Réessayez dans quelques instants.'
+          },
         })
       )
     },
