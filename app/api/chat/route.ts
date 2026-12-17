@@ -1,0 +1,83 @@
+import { createHash } from 'node:crypto'
+import {
+  convertToModelMessages,
+  createUIMessageStream,
+  createUIMessageStreamResponse,
+  streamText,
+  toUIMessageStream,
+  type UIMessage,
+} from 'ai'
+import { mistral } from '@ai-sdk/mistral'
+import { retrieveContext } from '@/lib/chat/retrieval'
+import { buildInstructions } from '@/lib/chat/prompt'
+import { checkRateLimit } from '@/lib/chat/rate-limit'
+import type { PortfolioUIMessage } from '@/lib/chat/types'
+
+export const maxDuration = 60
+
+const MAX_MESSAGE_LENGTH = 1000
+
+export async function POST(req: Request) {
+  const ip =
+    (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
+  const ipHash = createHash('sha256')
+    .update(`${ip}:${process.env.CHAT_RATE_LIMIT_SALT ?? 'portfolio-chat'}`)
+    .digest('hex')
+
+  const allowed = await checkRateLimit(ipHash)
+  if (!allowed) {
+    return Response.json(
+      { error: 'Trop de requêtes. Réessayez dans quelques minutes.' },
+      { status: 429 }
+    )
+  }
+
+  let body: { messages?: UIMessage[] }
+  try {
+    body = await req.json()
+  } catch {
+    return Response.json({ error: 'Requête invalide.' }, { status: 400 })
+  }
+
+  const messages = body.messages ?? []
+  const lastUser = [...messages].reverse().find((m) => m.role === 'user')
+  const lastText =
+    lastUser?.parts
+      .filter((p) => p.type === 'text')
+      .map((p) => p.text)
+      .join(' ') ?? ''
+  if (!lastText.trim()) {
+    return Response.json({ error: 'Message vide.' }, { status: 400 })
+  }
+  if (lastText.length > MAX_MESSAGE_LENGTH) {
+    return Response.json(
+      { error: 'Message trop long (1000 caractères maximum).' },
+      { status: 400 }
+    )
+  }
+
+  const { docs, mode } = await retrieveContext(lastText)
+  const sources = docs.map((doc) => ({ id: doc.id, title: doc.title }))
+
+  const stream = createUIMessageStream<PortfolioUIMessage>({
+    execute: async ({ writer }) => {
+      writer.write({ type: 'start' })
+      writer.write({
+        type: 'data-sources',
+        data: sources,
+        transient: mode === 'full',
+      })
+      const result = streamText({
+        model: mistral('mistral-small-latest'),
+        instructions: buildInstructions(docs),
+        messages: await convertToModelMessages(messages),
+      })
+      writer.merge(
+        toUIMessageStream({ stream: result.stream, sendStart: false })
+      )
+    },
+    onError: () => 'Une erreur est survenue. Réessayez dans quelques instants.',
+  })
+
+  return createUIMessageStreamResponse({ stream })
+}

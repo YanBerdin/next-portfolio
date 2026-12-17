@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 //import Script from "next/script";
 import ClientClarity from './ClientClarity'
+import ConsentBanner from '../components/ConsentBanner'
+import PortfolioChat from '../components/chat/PortfolioChat'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from './provider'
@@ -84,6 +86,8 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <ConsentBanner />
+          <PortfolioChat />
         </ThemeProvider>
       </body>
     </html>

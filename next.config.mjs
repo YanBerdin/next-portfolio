@@ -2,6 +2,9 @@
 // const nextConfig = {};
 
 const nextConfig = {
+  outputFileTracingIncludes: {
+    '/api/chat': ['./data/knowledge/**/*.md'],
+  },
   async headers() {
     return [
       {

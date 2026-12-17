@@ -14,16 +14,21 @@
     "type-check": "tsc --noEmit",
     "check:clarity": "node scripts/check-clarity.js",
     "check:clarity:api": "node scripts/check-clarity-api.js",
-    "check:clarity:consent": "node scripts/check-clarity-consent.js"
+    "check:clarity:consent": "node scripts/check-clarity-consent.js",
+    "ingest:knowledge": "tsx scripts/ingest-knowledge.ts"
   },
   "dependencies": {
+    "@ai-sdk/mistral": "^4.0.101",
+    "@ai-sdk/react": "^4.0.206",
     "@microsoft/clarity": "^1.0.0",
     "@nextui-org/react": "^2.3.6",
     "@radix-ui/react-icons": "^1.3.0",
     "@radix-ui/react-label": "^2.1.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.2",
+    "@supabase/supabase-js": "^2.120.1",
     "@tabler/icons-react": "^3.7.0",
+    "ai": "^7.1.10",
     "axios": "^1.21.1",
     "class-variance-authority": "^0.7.0",
     "classnames": "^2.5.1",
@@ -45,7 +50,8 @@
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.165.0",
-    "three-globe": "^2.31.0"
+    "three-globe": "^2.31.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
@@ -66,6 +72,7 @@
     "playwright": "^1.57.0",
     "postcss": "^8.5.26",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.2",
     "webpack": "^5.105.4"
   },
