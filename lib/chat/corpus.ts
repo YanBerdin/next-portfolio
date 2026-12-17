@@ -1,14 +1,25 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+const KNOWLEDGE_DOC_TYPES = [
+  'profil',
+  'parcours',
+  'compétences',
+  'projet',
+  'projets',
+  'note',
+] as const
+
+export type KnowledgeDocType = (typeof KNOWLEDGE_DOC_TYPES)[number]
+
 export interface KnowledgeDoc {
   id: string
   title: string
-  type: string
-  tags: string[]
+  type: KnowledgeDocType
+  tags: readonly string[]
   url?: string
   repoUrl?: string
-  technologies: string[]
+  technologies: readonly string[]
   content: string
 }
 
@@ -35,6 +46,10 @@ function toList(value: string | undefined): string[] {
     .filter(Boolean)
 }
 
+function toDocType(value: string | undefined): KnowledgeDocType {
+  return KNOWLEDGE_DOC_TYPES.find((type) => type === value) ?? 'note'
+}
+
 function loadDocs(): KnowledgeDoc[] {
   try {
     const files = fs
@@ -49,7 +64,7 @@ function loadDocs(): KnowledgeDoc[] {
       return {
         id: data.id || fallbackId,
         title: data.title || fallbackId,
-        type: data.type || 'note',
+        type: toDocType(data.type),
         tags: toList(data.tags),
         url: data.url || undefined,
         repoUrl: data.repo_url || undefined,
@@ -62,9 +77,9 @@ function loadDocs(): KnowledgeDoc[] {
   }
 }
 
-export const knowledgeDocs: KnowledgeDoc[] = loadDocs()
+export const knowledgeDocs: readonly KnowledgeDoc[] = loadDocs()
 
-export function buildCorpusContext(docs: KnowledgeDoc[]): string {
+export function buildCorpusContext(docs: readonly KnowledgeDoc[]): string {
   return docs
     .map((doc) => {
       const meta = [

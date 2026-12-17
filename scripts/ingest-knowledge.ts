@@ -52,7 +52,7 @@ async function main() {
   console.log(`OK : ${rows.length} documents indexés (mistral-embed, 1024 d).`)
 }
 
-main().catch((error) => {
-  console.error(error)
+main().catch((error: unknown): void => {
+  console.error(error instanceof Error ? error.message : error)
   process.exit(1)
 })

@@ -1,6 +1,6 @@
 import { buildCorpusContext, type KnowledgeDoc } from './corpus'
 
-export function buildInstructions(docs: KnowledgeDoc[]): string {
+export function buildInstructions(docs: readonly KnowledgeDoc[]): string {
   return [
     'Tu es l’assistant du portfolio de Yan Berdin, développeur fullstack Next.js / TypeScript.',
     'Réponds exclusivement en français, de façon concise, factuelle et professionnelle.',

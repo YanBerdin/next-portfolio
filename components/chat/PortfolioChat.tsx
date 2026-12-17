@@ -2,7 +2,7 @@
 
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport } from 'ai'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactElement } from 'react'
 import type { PortfolioUIMessage } from '@/lib/chat/types'
 
 const transport = new DefaultChatTransport({ api: '/api/chat' })
@@ -14,11 +14,11 @@ const SUGGESTIONS = [
   'Tu es disponible pour quels contrats ?',
 ]
 
-function SourcesPart({
-  sources,
-}: {
+interface SourcesPartProps {
   sources: { id: string; title: string }[]
-}) {
+}
+
+function SourcesPart({ sources }: SourcesPartProps): ReactElement | null {
   if (sources.length === 0) return null
   return (
     <div className="mt-2 flex flex-wrap gap-1">
@@ -35,7 +35,7 @@ function SourcesPart({
   )
 }
 
-export default function PortfolioChat() {
+export default function PortfolioChat(): ReactElement {
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const { messages, sendMessage, status, stop, error } =
@@ -50,7 +50,7 @@ export default function PortfolioChat() {
     }
   }, [messages, status])
 
-  const send = (text: string) => {
+  const send = (text: string): void => {
     const trimmed = text.trim()
     if (!trimmed || busy) return
     sendMessage({ text: trimmed })

@@ -5,8 +5,9 @@ import {
   createUIMessageStreamResponse,
   streamText,
   toUIMessageStream,
-  type UIMessage,
+  validateUIMessages,
 } from 'ai'
+import { z } from 'zod'
 import { mistral } from '@ai-sdk/mistral'
 import { retrieveContext } from '@/lib/chat/retrieval'
 import { buildInstructions } from '@/lib/chat/prompt'
@@ -17,7 +18,11 @@ export const maxDuration = 60
 
 const MAX_MESSAGE_LENGTH = 1000
 
-export async function POST(req: Request) {
+const chatRequestSchema = z.object({
+  messages: z.array(z.unknown()).min(1),
+})
+
+export async function POST(req: Request): Promise<Response> {
   const ip =
     (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
   const ipHash = createHash('sha256')
@@ -32,14 +37,27 @@ export async function POST(req: Request) {
     )
   }
 
-  let body: { messages?: UIMessage[] }
+  let body: unknown
   try {
     body = await req.json()
   } catch {
     return Response.json({ error: 'Requête invalide.' }, { status: 400 })
   }
 
-  const messages = body.messages ?? []
+  const parsed = chatRequestSchema.safeParse(body)
+  if (!parsed.success) {
+    return Response.json({ error: 'Requête invalide.' }, { status: 400 })
+  }
+
+  let messages: PortfolioUIMessage[]
+  try {
+    messages = await validateUIMessages<PortfolioUIMessage>({
+      messages: parsed.data.messages,
+    })
+  } catch {
+    return Response.json({ error: 'Requête invalide.' }, { status: 400 })
+  }
+
   const lastUser = [...messages].reverse().find((m) => m.role === 'user')
   const lastText =
     lastUser?.parts

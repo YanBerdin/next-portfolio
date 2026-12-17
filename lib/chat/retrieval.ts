@@ -21,8 +21,21 @@ function getSupabase(): SupabaseClient | null {
 export type RetrievalMode = 'vector' | 'full'
 
 export interface RetrievalResult {
-  docs: KnowledgeDoc[]
+  docs: readonly KnowledgeDoc[]
   mode: RetrievalMode
+}
+
+interface KnowledgeRow {
+  id: string
+}
+
+function isKnowledgeRow(row: unknown): row is KnowledgeRow {
+  return (
+    typeof row === 'object' &&
+    row !== null &&
+    'id' in row &&
+    typeof row.id === 'string'
+  )
 }
 
 export async function retrieveContext(query: string): Promise<RetrievalResult> {
@@ -40,9 +53,11 @@ export async function retrieveContext(query: string): Promise<RetrievalResult> {
       match_count: MATCH_COUNT,
     })
     if (error) throw error
-    const docs = ((data ?? []) as { id: string }[])
+    const rows: unknown[] = Array.isArray(data) ? data : []
+    const docs = rows
+      .filter(isKnowledgeRow)
       .map((row) => knowledgeDocs.find((doc) => doc.id === row.id))
-      .filter((doc): doc is KnowledgeDoc => Boolean(doc))
+      .filter((doc): doc is KnowledgeDoc => doc !== undefined)
     if (docs.length === 0) {
       return { docs: knowledgeDocs, mode: 'full' }
     }
