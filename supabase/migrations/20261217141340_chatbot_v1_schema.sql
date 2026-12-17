@@ -1,12 +1,5 @@
--- TASK-CHATBOT-001 · étape 4.1 — Schéma du chatbot du portfolio.
--- Projet Supabase DÉDIÉ au chatbot : ne pas exécuter sur la base de
--- production de Rouge Cardinal.
--- Les clés utilisées côté serveur sont service_role ; RLS est activée sans
--- politique publique : seul service_role accède aux données.
-
 create extension if not exists vector;
 
--- Corpus du portfolio : un document Markdown du dépôt = une ligne.
 create table if not exists public.portfolio_knowledge (
   id text primary key,
   title text not null,
