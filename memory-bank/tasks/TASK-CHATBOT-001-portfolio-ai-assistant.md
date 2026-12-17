@@ -175,4 +175,11 @@ type ChatMessage = UIMessage<never, ChatDataParts> // parties `data-sources`, `d
 - Accès preview : Vercel Authentication contourné pour les tests par l'en-tête `x-vercel-protection-bypass` (secret d'automatisation créé par l'utilisateur, jamais stocké dans le repo).
 - Reste : ingestion (`pnpm ingest:knowledge`, bloqué seulement par l'exécution), vérification mode vectoriel (4 sources non transient), rate limit E2E éventuel, 4.5, 5.3, hors-V1.
 
+### 2026-12-17 (nuit) — V1 entièrement vérifiée
+
+- **Ingestion exécutée par l'utilisateur** : `OK : 7 documents indexés (mistral-embed, 1024 d)`. Vérifié en base : 7 lignes, 1024 dims, ids conformes.
+- **Mode vectoriel validé sur le preview** : question « Parle-moi du projet Rouge Cardinal » → `data-sources` avec **4 docs `transient: false`** (persistés), top-4 cohérent avec les similarités calculées en base (projet-rouge-cardinal 1.0, profil 0.91, competences 0.89, parcours 0.86), texte réel en streaming.
+- **Rate limit validé** : burst de 22 requêtes → aucun 429, car les 22 se répartissent sur 8 hachés d'IP : **Vercel écrase le `x-forwarded-for` client** (impossible d'usurper l'IP pour contourner la limite — propriété de sécurité favorable), et l'IP sortante de la sandbox tourne. Vérification directe en SQL : RPC `register_chat_request` incrémente 1→5 avec haché fixe, reset de fenêtre confirmé (retour à 1 après expiration), logique TS `count <= 20` correcte. Lignes de test nettoyées (28 requêtes réelles comptées dans la table).
+- État V1 : **tous les sous-tâches sauf 4.5 et 5.3 sont complètes**. Reste : 4.5 (comparaison RAG vs corpus complet, protocole dans `doc/chatbot-eval-questions.md`), 5.3 (journalisation), 0.2 (cv.md/PDF), V2 (6.x).
+
 

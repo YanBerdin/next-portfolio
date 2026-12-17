@@ -16,15 +16,14 @@
 | Variables Vercel | ✅ Production + Preview (clé Mistral vérifiée côté preview) |
 | Fournisseur IA | ✅ **Mistral pay-as-you-go** activé (mode gratuit API supprimé par Mistral, 402 code 2314) |
 | Test E2E route `/api/chat` (preview) | ✅ **Mode repli validé** : streaming texte réel, refus hors sujet, résistance injection |
-| Mode vectoriel (RAG) | ⏳ En attente de l'ingestion |
+| Mode vectoriel (RAG) | ✅ **Validé** : ingestion 7 docs/1024 d, top-4 non transient cohérent |
+| Rate limit | ✅ **Validé** en SQL (incrément + reset fenêtre + décision `<= 20`) ; Vercel écrase `x-forwarded-for` (anti-usurpation) |
 
 ## Prochaines étapes (ordre)
 
-1. **Utilisateur** : `pnpm ingest:knowledge` → attendu « OK : 7 documents indexés ».
-2. **Agent** : vérifier la table (7 lignes / 1024 dims) puis retester : mode vectoriel attendu (4 sources, non transient).
-3. Rate limit E2E (20 req/10 min) — optionnel, consomme ~20 appels Mistral (~centimes).
-4. Comparaison RAG vs corpus complet (4.5) avec les 20 questions de `doc/chatbot-eval-questions.md`.
-5. Reste hors V1 : 0.2 régénérer cv.md/PDF, 5.3 journalisation, 6.1–6.4 cartes/timeline/actions/tools.
+1. **4.5** : comparaison RAG vs corpus complet avec les 20 questions de `doc/chatbot-eval-questions.md` (manuelle ou guidée).
+2. Décision de fusion : PR #14 prête à passer ready-for-review puis merge vers `master` (le chat apparaîtra alors en production).
+3. Reste : 0.2 régénérer cv.md/PDF, 5.3 journalisation, 6.1–6.4 cartes/timeline/actions/tools (V2).
 
 ## Décisions récentes
 
