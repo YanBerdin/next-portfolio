@@ -4,6 +4,7 @@ import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport } from 'ai'
 import { useEffect, useRef, useState, type ReactElement } from 'react'
 import type { PortfolioUIMessage } from '@/lib/chat/types'
+import { CONSENT_BANNER_ID, useConsentBannerVisible } from '@/lib/utils/consent'
 
 const transport = new DefaultChatTransport({ api: '/api/chat' })
 
@@ -41,6 +42,8 @@ export default function PortfolioChat(): ReactElement {
   const { messages, sendMessage, status, stop, error } =
     useChat<PortfolioUIMessage>({ transport })
   const scrollRef = useRef<HTMLDivElement>(null)
+  const bannerVisible = useConsentBannerVisible()
+  const [bannerHeight, setBannerHeight] = useState(0)
 
   const busy = status === 'submitted' || status === 'streaming'
 
@@ -49,6 +52,22 @@ export default function PortfolioChat(): ReactElement {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
     }
   }, [messages, status])
+
+  useEffect(() => {
+    if (!bannerVisible) return
+    const banner = document.getElementById(CONSENT_BANNER_ID)
+    if (!banner) return
+    const observer = new ResizeObserver(() => {
+      setBannerHeight(banner.getBoundingClientRect().height)
+    })
+    observer.observe(banner)
+    return () => observer.disconnect()
+  }, [bannerVisible])
+
+  const chatBottomStyle =
+    bannerVisible && bannerHeight > 0
+      ? { bottom: bannerHeight + 24 }
+      : undefined
 
   const send = (text: string): void => {
     const trimmed = text.trim()
@@ -62,6 +81,7 @@ export default function PortfolioChat(): ReactElement {
       {open ? (
         <section
           aria-label="Assistant conversationnel du portfolio"
+          style={chatBottomStyle}
           className="fixed bottom-4 right-4 z-50 flex h-[min(70vh,560px)] w-[min(92vw,380px)] flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900/[0.97] shadow-2xl backdrop-blur-xl"
         >
           <header className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
@@ -209,6 +229,7 @@ export default function PortfolioChat(): ReactElement {
           onClick={() => setOpen(true)}
           aria-label="Ouvrir le chat avec l'assistant de Yan Berdin"
           aria-expanded={open}
+          style={chatBottomStyle}
           className="fixed bottom-4 right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-blue-600 px-4 text-sm font-medium text-white shadow-lg hover:bg-blue-500"
         >
           <svg
