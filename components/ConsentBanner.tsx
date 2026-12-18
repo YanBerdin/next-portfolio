@@ -1,31 +1,16 @@
 'use client'
 
-import { useCallback, useSyncExternalStore } from 'react'
+import { useCallback } from 'react'
 import { enableClarity } from '@/lib/utils/clarity'
-
-const CONSENT_KEY = 'analytics_consent'
-const CONSENT_EVENT = 'consent-change'
-
-function subscribe(callback: () => void): () => void {
-  window.addEventListener('storage', callback)
-  window.addEventListener(CONSENT_EVENT, callback)
-  return () => {
-    window.removeEventListener('storage', callback)
-    window.removeEventListener(CONSENT_EVENT, callback)
-  }
-}
-
-function getSnapshot(): string {
-  try {
-    return localStorage.getItem(CONSENT_KEY) ?? ''
-  } catch {
-    return ''
-  }
-}
+import {
+  CONSENT_KEY,
+  CONSENT_EVENT,
+  CONSENT_BANNER_ID,
+  useConsentBannerVisible,
+} from '@/lib/utils/consent'
 
 export default function ConsentBanner() {
-  const consent = useSyncExternalStore(subscribe, getSnapshot, () => '')
-  const visible = consent !== 'granted' && consent !== 'denied'
+  const visible = useConsentBannerVisible()
 
   const refuse = useCallback(() => {
     try {
@@ -46,6 +31,7 @@ export default function ConsentBanner() {
 
   return (
     <div
+      id={CONSENT_BANNER_ID}
       role="dialog"
       aria-label="Consentement analytics"
       className="fixed bottom-4 left-4 right-4 z-50 flex items-center justify-between rounded-lg bg-white/95 p-3 shadow-lg dark:bg-zinc-900/95"
